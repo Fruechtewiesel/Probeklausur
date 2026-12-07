@@ -1,0 +1,4093 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probeklausur Geographie – Die Alpen im Wandel</title>
+  <style>
+    :root {
+      /* Modernes Alpin-Design mit Okabe-Ito-kompatiblen, farbenblindheitsfreundlichen Kontrasten */
+      --bg-page: #eef2f6;
+      --bg-paper: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-elevated: #f1f5f9;
+      --border-color: #cbd5e1;
+      --border-strong: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+
+      /* Akzentfarben (hoher Kontrast & durch Muster/Icons doppelt kodiert) */
+      --accent-blue: #005ab5;
+      --accent-blue-dark: #003f82;
+      --accent-blue-light: #e0f2fe;
+      --accent-amber: #b45309;
+      --accent-amber-light: #fef3c7;
+      --accent-teal: #007a78;
+      --accent-teal-dark: #005755;
+      --accent-teal-light: #ccfbf1;
+      --accent-plum: #882255;
+      --accent-plum-dark: #63163d;
+      --accent-plum-light: #fce7f3;
+
+      --font-scale: 1;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 90, 181, 0.05) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(0, 122, 120, 0.05) 0%, transparent 45%);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 1.25rem auto 3.5rem auto;
+      padding: 0 0.85rem;
+    }
+
+    /* ==================== KLAUSURKOPF (PAPIER-ANMUTUNG + MODERNES EDITORIAL DESIGN) ==================== */
+    .exam-sheet {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-strong);
+      border-top: 7px solid var(--accent-blue);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.15rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtile topografische Höhenlinien oben rechts */
+    .exam-sheet::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 260px;
+      height: 180px;
+      background-image: radial-gradient(ellipse at center, transparent 35%, rgba(0, 90, 181, 0.045) 36%, transparent 38%, transparent 55%, rgba(0, 90, 181, 0.045) 56%, transparent 58%, transparent 75%, rgba(0, 90, 181, 0.045) 76%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .exam-topline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.86rem;
+      color: var(--accent-blue);
+      background: var(--accent-blue-light);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent-blue);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .zoom-btn {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.22rem 0.55rem;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.85rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .zoom-btn:hover {
+      background: var(--accent-blue-light);
+      border-color: var(--accent-blue);
+    }
+
+    .exam-title-block h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--text-main);
+    }
+
+    .exam-title-block .subtitle {
+      margin: 0.25rem 0 0.9rem 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+    }
+
+    .inclusion-notice {
+      background: linear-gradient(90deg, #f0f9ff 0%, #f8fafc 100%);
+      border-left: 4px solid var(--accent-blue);
+      border-top: 1px solid #bae6fd;
+      border-right: 1px solid #bae6fd;
+      border-bottom: 1px solid #bae6fd;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .meta-field label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .meta-field input {
+      padding: 0.5rem 0.7rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .meta-time-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      padding-left: 0.25rem;
+    }
+
+    /* Timer-Leiste */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+      border: 2px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-bar.running {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+      border-color: var(--accent-teal);
+    }
+
+    .timer-bar.locked {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: var(--accent-amber);
+    }
+
+    .timer-display-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.65rem;
+      font-weight: 900;
+      padding: 0.25rem 0.8rem;
+      background: #fff;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .timer-status-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      max-width: 480px;
+    }
+
+    .timer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-blue-dark);
+    }
+
+    .btn-finish {
+      background: var(--accent-plum);
+      color: #fff;
+      border-color: var(--accent-plum);
+    }
+
+    .btn-finish:hover:not(:disabled) {
+      background: var(--accent-plum-dark);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-elevated);
+    }
+
+    .btn-teal {
+      background: var(--accent-teal);
+      color: #fff;
+      border-color: var(--accent-teal);
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: var(--accent-teal-dark);
+    }
+
+    /* Einklappbare Arbeitsaufträge */
+    details.assignments-box {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: 0.8rem 1.05rem;
+    }
+
+    details.assignments-box summary {
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-main);
+    }
+
+    details.assignments-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.assignments-box summary::after {
+      content: "▼ Einklappen / Ausklappen";
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: #fff;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .assignments-content {
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1.5px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .assignments-col {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+    }
+
+    .checklist-preview-title {
+      font-weight: 800;
+      margin: 0 0 0.45rem 0;
+      color: var(--accent-blue);
+      font-size: 0.96rem;
+    }
+
+    .goals-bullet-list {
+      margin: 0 0 0 1.2rem;
+      padding: 0;
+      font-size: 0.94rem;
+    }
+
+    .goals-bullet-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .schedule-list {
+      margin: 0 0 0 1.2rem;
+      padding: 0;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .schedule-list li {
+      margin-bottom: 0.32rem;
+    }
+
+    .time-pill {
+      display: inline-block;
+      background: var(--accent-blue-light);
+      color: var(--accent-blue);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+
+    /* ==================== HAUPTNAVIGATION (8 SEITEN) ==================== */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+      background: var(--bg-paper);
+      padding: 0.65rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tab {
+      flex: 1 1 auto;
+      min-width: 112px;
+      padding: 0.6rem 0.7rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-light);
+      transform: translateY(-1px);
+    }
+
+    .nav-tab.active {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 3px 10px rgba(0, 90, 181, 0.28);
+    }
+
+    .nav-tab.tab-locked-hint {
+      background: #e2e8f0;
+      color: #64748b;
+      border-style: dashed;
+    }
+
+    /* ==================== SEITEN-PANELS ==================== */
+    .page-section {
+      display: none;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem 1.75rem;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .section-header {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-time-badge {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .lock-banner {
+      display: none;
+      background: var(--accent-amber-light);
+      border: 2px solid var(--accent-amber);
+      color: #78350f;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    body.exam-locked .lock-banner {
+      display: block;
+    }
+
+    /* ==================== SEITE 1: LESEN & MARKIERUNGSWERKZEUG ==================== */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .sub-tab {
+      padding: 0.5rem 0.9rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-tab:hover {
+      background: var(--bg-elevated);
+    }
+
+    .sub-tab.active {
+      background: var(--text-main);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2);
+    }
+
+    .highlighter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.85rem;
+      position: sticky;
+      top: 0.35rem;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hl-tool-btn {
+      padding: 0.42rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+
+    .hl-tool-btn.active {
+      box-shadow: 0 0 0 3px rgba(0, 90, 181, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .hl-tool-btn[data-tool="zahlen"] {
+      background: #fef08a;
+      border-bottom: 4px solid #b45309;
+    }
+
+    .hl-tool-btn[data-tool="ursachen"] {
+      background: #bae6fd;
+      border-bottom: 4px dashed #005ab5;
+    }
+
+    .hl-tool-btn[data-tool="folgen"] {
+      background: #f5d0fe;
+      border-bottom: 4px double #882255;
+    }
+
+    .hl-tool-btn[data-tool="eraser"] {
+      background: #f1f5f9;
+    }
+
+    .hl-tool-btn[data-tool="off"] {
+      background: #e2e8f0;
+    }
+
+    mark.hl-zahlen {
+      background-color: #fef08a;
+      color: #0f172a;
+      border-bottom: 2.5px solid #b45309;
+      padding: 0.05em 0.18em;
+      border-radius: 3px;
+    }
+
+    mark.hl-ursachen {
+      background-color: #bae6fd;
+      color: #0f172a;
+      border-bottom: 2.5px dashed #005ab5;
+      padding: 0.05em 0.18em;
+      border-radius: 3px;
+    }
+
+    mark.hl-folgen {
+      background-color: #f5d0fe;
+      color: #0f172a;
+      border-bottom: 3px double #882255;
+      padding: 0.05em 0.18em;
+      border-radius: 3px;
+    }
+
+    .reading-panel {
+      display: none;
+    }
+
+    .reading-panel.active {
+      display: block;
+    }
+
+    .reading-article {
+      background: #fff;
+      border: 1.5px solid var(--border-color);
+      border-top: 5px solid var(--accent-teal);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      font-size: 1.04rem;
+      line-height: 1.78;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reading-article-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .reading-article h3 {
+      margin: 0;
+      color: var(--accent-blue);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .text-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-teal-light);
+      color: var(--accent-teal-dark);
+      border: 1px solid var(--accent-teal);
+    }
+
+    .reading-article p {
+      margin: 0 0 1rem 0;
+    }
+
+    .reading-article p:last-child {
+      margin-bottom: 0;
+    }
+
+    .apa-citation-box {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--border-strong);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== KARTEN & AUFGABENBLÖCKE ==================== */
+    .card-box {
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.35rem;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-box h3 {
+      margin: 0;
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .source-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .card-box h4 {
+      margin: 0.85rem 0 0.5rem 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+
+    select, textarea, input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    select:focus, textarea:focus, input[type="text"]:focus, input[type="password"]:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 90, 181, 0.22);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    /* B2 Sortierliste */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+
+    .order-item:hover {
+      background: #f0f9ff;
+    }
+
+    .order-item select {
+      width: 72px;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .order-item-text {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    .order-arrows {
+      display: flex;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .arrow-btn {
+      padding: 0.28rem 0.55rem;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      background: var(--accent-blue-light);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Radio-Optionen */
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.4rem;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+
+    .radio-pill:hover {
+      background: var(--accent-blue-light);
+      border-color: var(--accent-blue);
+    }
+
+    .radio-pill input {
+      accent-color: var(--accent-blue);
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    /* SVG & Regler Container */
+    .svg-stage {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.6rem;
+      margin: 0.7rem 0;
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.65rem 0;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1 1 200px;
+      accent-color: var(--accent-blue);
+      height: 9px;
+      cursor: pointer;
+    }
+
+    .slider-badge {
+      font-weight: 800;
+      padding: 0.28rem 0.7rem;
+      background: var(--accent-blue-light);
+      color: var(--accent-blue);
+      border: 1.5px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      min-width: 95px;
+      text-align: center;
+    }
+
+    .stage-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .stage-btn {
+      padding: 0.5rem 0.95rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stage-btn:hover:not(:disabled) {
+      background: var(--accent-blue-light);
+    }
+
+    .stage-btn.active {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+    }
+
+    .nudge-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .nudge-box {
+      flex: 1 1 95px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .nudge-box button {
+      padding: 0.18rem 0.5rem;
+      margin: 0.2rem 0.12rem 0 0.12rem;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Zuordnungstabelle A2 / A3 */
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 640px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== SEITE 4: CANVA-STYLE PLAKAT-STUDIO (ECHTES DIN-A4-PLAKAT) ==================== */
+    .poster-studio {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .poster-studio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .char-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .layout-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .layout-btn {
+      padding: 0.5rem 0.4rem;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-align: center;
+      background: #fff;
+      transition: all 0.15s;
+    }
+
+    .layout-btn.active {
+      background: var(--text-main);
+      color: #fff;
+    }
+
+    .motif-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .motif-btn {
+      padding: 0.55rem 0.4rem;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      background: #fff;
+      transition: all 0.15s;
+    }
+
+    .motif-btn[data-motif="gletscher"].active {
+      background: #e0f2fe;
+      border-color: #005ab5;
+      color: #003d7a;
+    }
+
+    .motif-btn[data-motif="schichten"].active {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #78350f;
+    }
+
+    .motif-btn[data-motif="abfluss"].active {
+      background: #ccfbf1;
+      border-color: #007a78;
+      color: #004d4b;
+    }
+
+    .symbol-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .symbol-btn {
+      padding: 0.35rem 0.6rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .symbol-btn.active {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+    }
+
+    /* ECHTES DIN-A4-PLAKAT-LAYOUT */
+    .poster-preview-wrapper {
+      position: sticky;
+      top: 0.75rem;
+    }
+
+    .a4-poster-frame {
+      aspect-ratio: 210 / 297;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 4px solid #005ab5;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+      position: relative;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    /* Kopfbereich des Plakats mit Gebirgs-Silhouette */
+    .poster-hero-header {
+      background: linear-gradient(135deg, #003f82 0%, #005ab5 100%);
+      color: #ffffff;
+      padding: 0.95rem 1rem 1.1rem 1rem;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .poster-hero-mountains {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 26px;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .poster-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .poster-hero-header h4 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      word-break: break-word;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .poster-subtitle-line {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.92;
+      word-break: break-word;
+    }
+
+    .poster-body-area {
+      padding: 0.75rem 0.9rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .poster-graphic-stage {
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 0.35rem;
+      position: relative;
+    }
+
+    .poster-sticker-corner {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    /* Drei Kernaussagen als Infokarten */
+    .poster-cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .poster-cards-container.layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .poster-cards-container.layout-grid .poster-info-card:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .poster-info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-left: 6px solid #005ab5;
+      border-radius: 6px;
+      padding: 0.48rem 0.6rem;
+    }
+
+    .poster-cards-container.layout-timeline .poster-info-card {
+      border-radius: 999px 10px 10px 999px;
+    }
+
+    .poster-num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #005ab5;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .poster-card-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    /* Callout-Box für die Frage an die Lesenden */
+    .poster-callout-question {
+      background: #fef3c7;
+      border: 2.5px dashed #b45309;
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .poster-q-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #b45309;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .poster-q-text {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    /* Fußzeile des Plakats */
+    .poster-footer-bar {
+      background: #f1f5f9;
+      border-top: 1.5px solid #cbd5e1;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.52rem 0.7rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .checkbox-item:hover {
+      background: #f0f9ff;
+      border-color: var(--accent-blue);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 1.18rem;
+      height: 1.18rem;
+      margin-top: 0.15rem;
+      accent-color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    /* ==================== ERGEBNISSE TABELLE ==================== */
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    .results-table th,
+    .results-table td {
+      border: 1.5px solid var(--border-strong);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .results-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      width: 30%;
+    }
+
+    .result-img-preview {
+      max-width: 100%;
+      max-height: 290px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+
+    /* ==================== MODAL DIALOG ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 470px;
+      width: 100%;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-card h3 {
+      margin-top: 0;
+      color: var(--accent-plum);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.15rem;
+    }
+
+    /* ==================== LÖSUNGEN-KARTEN ==================== */
+    .solution-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .sol-badge {
+      display: inline-block;
+      background: var(--accent-teal-light);
+      color: var(--accent-teal-dark);
+      border: 1.5px solid var(--accent-teal);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ==================== DRUCKSTYLES (ECHTES DIN-A4-PLAKAT ODER ERGEBNISBLATT) ==================== */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    @media print {
+      * {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Modus 1: Nur Plakat in DIN A4 drucken */
+      body[data-print-mode="poster"] .container {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      body[data-print-mode="poster"] .container > *:not(#page-plakat),
+      body[data-print-mode="poster"] #page-plakat .section-header,
+      body[data-print-mode="poster"] #page-plakat .lock-banner,
+      body[data-print-mode="poster"] #page-plakat .poster-editor-col,
+      body[data-print-mode="poster"] #page-plakat .poster-action-bar,
+      body[data-print-mode="poster"] #page-plakat .poster-tips-box,
+      body[data-print-mode="poster"] #page-plakat .poster-preview-heading {
+        display: none !important;
+      }
+
+      body[data-print-mode="poster"] #page-plakat,
+      body[data-print-mode="poster"] #page-plakat .poster-preview-card {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      body[data-print-mode="poster"] .poster-studio {
+        display: block !important;
+      }
+
+      body[data-print-mode="poster"] .a4-poster-frame {
+        width: 190mm !important;
+        max-width: 190mm !important;
+        height: 276mm !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border-radius: 6px !important;
+        page-break-inside: avoid;
+      }
+
+      body[data-print-mode="poster"] .poster-hero-header h4 {
+        font-size: 24pt !important;
+      }
+
+      body[data-print-mode="poster"] .poster-card-text {
+        font-size: 13pt !important;
+      }
+
+      body[data-print-mode="poster"] .poster-q-text {
+        font-size: 13.5pt !important;
+      }
+
+      body[data-print-mode="poster"] .poster-footer-bar {
+        font-size: 9.5pt !important;
+      }
+
+      /* Modus 2: Ergebnisblatt drucken */
+      body[data-print-mode="results"] .exam-sheet,
+      body[data-print-mode="results"] .main-nav,
+      body[data-print-mode="results"] .no-print {
+        display: none !important;
+      }
+
+      body[data-print-mode="results"] #page-ergebnisse {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      body[data-print-mode="results"] .results-table th,
+      body[data-print-mode="results"] .results-table td {
+        border: 1px solid #000 !important;
+      }
+    }
+  </style>
+</head>
+<body data-print-mode="results">
+  <div class="container">
+    <!-- ==================== KOPF UND TIMER ==================== -->
+    <header class="exam-sheet">
+      <div class="exam-topline">
+        <span class="kicker-badge">🏔️ Probeklausur</span>
+        <div class="zoom-controls" aria-label="Schriftgröße anpassen">
+          <span>Schriftgröße:</span>
+          <button type="button" class="zoom-btn" onclick="changeZoom(-0.1)" title="Verkleinern">A−</button>
+          <button type="button" class="zoom-btn" onclick="resetZoom()" title="Standardgröße">A</button>
+          <button type="button" class="zoom-btn" onclick="changeZoom(0.1)" title="Vergrößern">A+</button>
+        </div>
+      </div>
+
+      <div class="exam-title-block">
+        <h1>Die Alpen im Wandel</h1>
+        <p class="subtitle">Entstehung, Eisverlust und Wasser</p>
+      </div>
+
+      <div class="inclusion-notice" role="note">
+        <strong>Hinweis zur Barrierefreiheit:</strong> Du kannst die Seite jederzeit vergrößern (über die Zoom-Funktion deines Browsers/Smartphones oder die Schaltflächen „A+“ oben rechts), falls etwas zu klein sein sollte. Alle Farben und Markierungen sind kontrastreich gestaltet und zusätzlich durch Muster oder Symbole unterscheidbar.
+      </div>
+
+      <div class="student-meta-grid">
+        <div class="meta-field">
+          <label for="header-name">Name</label>
+          <input type="text" id="header-name" placeholder="Vor- und Nachname eingeben" oninput="syncStudentMeta('name', this.value)" />
+        </div>
+        <div class="meta-field">
+          <label for="header-klasse">Klasse</label>
+          <input type="text" id="header-klasse" placeholder="z. B. 8b oder 9a" oninput="syncStudentMeta('klasse', this.value)" />
+        </div>
+        <div class="meta-time-info">
+          <span>⏱️ Bearbeitungszeit: insgesamt 60 Minuten</span>
+          <span style="font-weight: 400; font-size: 0.85rem; color: var(--text-muted);">Nach Ablauf oder Klick auf „Fertig“ werden die Klausurseiten gesperrt.</span>
+        </div>
+      </div>
+
+      <!-- TIMER -->
+      <div class="timer-bar" id="timer-bar">
+        <div class="timer-display-group">
+          <div class="timer-clock" id="timer-clock" aria-live="polite">60:00</div>
+          <div class="timer-status-text" id="timer-status-text">
+            Timer bereit. Klicke auf „Timer starten“, um die 60 Minuten zu beginnen.
+          </div>
+        </div>
+        <div class="timer-actions">
+          <button type="button" class="btn btn-primary" id="btn-start-timer" onclick="startExamTimer()">▶ Timer starten (60 Min.)</button>
+          <button type="button" class="btn btn-finish" id="btn-finish-exam" onclick="openFinishModal()">✓ Fertig</button>
+        </div>
+      </div>
+
+      <!-- EINKLAPPBARE ARBEITSAUFTRÄGE -->
+      <details class="assignments-box" open>
+        <summary>📋 Arbeitsaufträge &amp; Zeitplan</summary>
+        <div class="assignments-content">
+          <div class="assignments-col">
+            <p class="checklist-preview-title">Was kann ich (Checkliste auf der Seite Reflexion)</p>
+            <ul class="goals-bullet-list">
+              <li>erklären, wie die Alpen entstanden sind;</li>
+              <li>beschreiben, wie stark die Alpengletscher schrumpfen;</li>
+              <li>erklären, warum Flüsse unterschiedliche Mengen an Wasser führen;</li>
+              <li>beurteilen, wie sicher Aussagen über die Zukunft sind;</li>
+              <li>einen Text in ein Diagramm umsetzen;</li>
+              <li>Wissen in einem eigenen Erklärplakat darstellen.</li>
+            </ul>
+          </div>
+          <div class="assignments-col">
+            <p class="checklist-preview-title">Ablauf &amp; Zeiteinteilung (60 Minuten)</p>
+            <ol class="schedule-list">
+              <li>Die fünf Texte lesen und Markierungen vornehmen <span class="time-pill">12 min.</span></li>
+              <li>Modell: Baukasten zu Text 1 (B1–B4), Eis-Modell, nach Text 4 die Abflusskurve zeichnen <span class="time-pill">22 min.</span></li>
+              <li>Aufgaben A1–A4, Zusatz A5–A6 <span class="time-pill">11 min.</span></li>
+              <li>Plakat gestalten <span class="time-pill">15 min.</span></li>
+              <li>Nach den 60 Minuten: Reflexion und Ergebnisblatt <span class="time-pill">keine Zeitangabe</span></li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </header>
+
+    <!-- ==================== NAVIGATION DER 8 SEITEN ==================== -->
+    <nav class="main-nav" aria-label="Klausurbereiche">
+      <button type="button" class="nav-tab active" data-page="lesen" onclick="switchPage('lesen')">1) Lesen</button>
+      <button type="button" class="nav-tab" data-page="modell" onclick="switchPage('modell')">2) Modell</button>
+      <button type="button" class="nav-tab" data-page="aufgaben" onclick="switchPage('aufgaben')">3) Aufgaben</button>
+      <button type="button" class="nav-tab" data-page="plakat" onclick="switchPage('plakat')">4) Plakat</button>
+      <button type="button" class="nav-tab tab-locked-hint" id="nav-tab-reflexion" data-page="reflexion" onclick="switchPage('reflexion')">5) Reflexion 🔒</button>
+      <button type="button" class="nav-tab" data-page="ergebnisse" onclick="switchPage('ergebnisse')">6) Ergebnisse</button>
+      <button type="button" class="nav-tab" data-page="quellen" onclick="switchPage('quellen')">7) Quellen</button>
+      <button type="button" class="nav-tab" data-page="loesungen" onclick="switchPage('loesungen')">8) Lösungen 🔑</button>
+    </nav>
+
+    <!-- ==================== SEITE 1: LESEN ==================== -->
+    <section class="page-section active" id="page-lesen">
+      <div class="section-header">
+        <h2>1) Lesen &amp; selektiv markieren</h2>
+        <span class="section-time-badge">Richtzeit: 12 Minuten</span>
+      </div>
+
+      <div class="lock-banner">
+        Die Bearbeitungszeit ist beendet. Markierungen auf dieser Seite sind jetzt gesperrt.
+      </div>
+
+      <div class="sub-tabs" role="tablist" aria-label="Lesetexte">
+        <button type="button" class="sub-tab active" data-text="1" onclick="switchReadingTab(1)">Text 1: Alpenentstehung</button>
+        <button type="button" class="sub-tab" data-text="2" onclick="switchReadingTab(2)">Text 2: Der Eisverlust</button>
+        <button type="button" class="sub-tab" data-text="3" onclick="switchReadingTab(3)">Text 3: Wasserspeicher</button>
+        <button type="button" class="sub-tab" data-text="4" onclick="switchReadingTab(4)">Text 4: Abflussentwicklung</button>
+        <button type="button" class="sub-tab" data-text="5" onclick="switchReadingTab(5)">Text 5: Gefahren &amp; Folgen</button>
+      </div>
+
+      <div class="highlighter-toolbar" id="hl-toolbar">
+        <strong style="font-size: 0.88rem; margin-right: 0.2rem;">🖍️ Markierstift:</strong>
+        <button type="button" class="hl-tool-btn active" data-tool="zahlen" onclick="setHlTool('zahlen')">Zahlen</button>
+        <button type="button" class="hl-tool-btn" data-tool="ursachen" onclick="setHlTool('ursachen')">Ursachen</button>
+        <button type="button" class="hl-tool-btn" data-tool="folgen" onclick="setHlTool('folgen')">Folgen</button>
+        <button type="button" class="hl-tool-btn" data-tool="eraser" onclick="setHlTool('eraser')">Radierer</button>
+        <button type="button" class="hl-tool-btn" data-tool="off" onclick="setHlTool('off')">Aus</button>
+        <button type="button" class="btn btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.82rem; margin-left: auto;" id="btn-clear-hl" onclick="clearCurrentTextHighlights()">Markierungen im Text löschen</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: -0.35rem; margin-bottom: 0.9rem;">
+        Anleitung: Wähle oben eine Kategorie aus und streiche Textstellen mit Maus oder Finger an. Mit dem <strong>Radierer</strong> kannst du markierte Stellen antippen oder überstreichen, um sie wieder zu entfernen.
+      </p>
+
+      <!-- TEXT 1 -->
+      <div class="reading-panel active" id="reading-panel-1">
+        <article class="reading-article" id="article-1">
+          <div class="reading-article-header">
+            <h3>Text 1: Alpenentstehung</h3>
+            <span class="text-tag">Erdgeschichte &amp; Plattentektonik</span>
+          </div>
+          <p>
+            Vor etwa 300 Millionen Jahren waren die großen Landmassen der Erde zum Superkontinent Pangäa vereint. Im Erdmittelalter (ab der Trias und besonders im Jura vor rund 190 Millionen Jahren) zerbrach Pangäa wieder. Zwischen dem „Alten Europa“ (der Europäischen Platte) im Norden und Afrika mit dem sogenannten „Adriatischen Sporn“ im Süden öffnete sich der Penninische Ozean, während im Osten der Tethys-Ozean lag. In diesen Meeren lagerten sich über Jahrmillionen dicke Schichten aus Kalk-, Ton- und Sandgesteinen ab.
+          </p>
+          <p>
+            In der Kreidezeit löste sich der Adriatische Sporn vor rund 95 Millionen Jahren von Afrika und bildete als <strong>Adriatische Mikroplatte</strong> im Süden eine eigenständige Platte, die sich nach Norden auf die <strong>Europäische Platte</strong> im Norden zubewegte. Vor etwa 135 Millionen Jahren begann damit die eigentliche Bildung der Alpen: An der Plattengrenze tauchte der Ozeanboden des Penninischen Ozeans in den Erdmantel ab (Subduktion). Dabei wurden von der abtauchenden Platte Gesteinsschichten abgeschabt und wie bei einem Kartenstapel zu riesigen Gesteinsdecken übereinandergestapelt.
+          </p>
+          <p>
+            In der frühen Erdneuzeit, dem <strong>Paläogen (66 bis 23 Millionen Jahre vor heute)</strong>, war der Penninische Ozean schließlich vollständig verschwunden. Die Kontinentränder der Adriatischen Platte und der Europäischen Platte stießen direkt zusammen. Als vor rund 23 Millionen Jahren (im Neogen) der nordöstliche Teil der Adriatischen Platte besonders stark nach Norden vorstieß, wurden die Gesteinsschichten extrem zusammengepresst, in Falten gelegt, als Decken übereinandergeschoben und in die Höhe gepresst.
+          </p>
+          <p>
+            Durch Ausgleichsbewegungen in der verdickten Erdkruste hob sich das Gebirge empor – vor 30 Millionen Jahren um bis zu 5 Millimeter pro Jahr, heute noch um durchschnittlich 1,8 Millimeter pro Jahr (in Österreich etwa 0,5 Millimeter pro Jahr). Gleichzeitig nagt seit rund 34 Millionen Jahren die Abtragung (Erosion) durch Flüsse, Eis und Schwerkraft an den Bergen und hat bereits rund 217.000 Kubikkilometer Gestein in das Vorland transportiert. Dass die Alpen trotzdem hoch bleiben, funktioniert wie bei einem Eisberg: Wird oben durch Erosion Gestein abgetragen, wächst das Gebirge wegen seiner tiefen Krustenwurzel von unten wieder nach und verliert kaum an Höhe.
+          </p>
+        </article>
+        <div class="apa-citation-box">
+          <strong>Quelle (APA 7):</strong> Schönlaub, H. P. (2019). <em>Die Entstehung der Alpen: Werden und Vergehen eines Gebirges</em> (Alpine Raumordnung Nr. 42, S. 6, 9, 12–13, 50–55, 57, 59, 63–64). Österreichischer Alpenverein.<br />
+          <em>Hinweis: Dieser Lesetext wurde auf Grundlage der angegebenen Fachliteratur mithilfe von KI didaktisch für die 8./9. Jahrgangsstufe aufbereitet.</em>
+        </div>
+      </div>
+
+      <!-- TEXT 2 -->
+      <div class="reading-panel" id="reading-panel-2">
+        <article class="reading-article" id="article-2">
+          <div class="reading-article-header">
+            <h3>Text 2: Der Eisverlust</h3>
+            <span class="text-tag">Gletscherrückgang &amp; Klimaszenarien</span>
+          </div>
+          <p>
+            Während der sogenannten Kleinen Eiszeit (1550 bis 1850 n. Chr.) erreichten die Alpengletscher um das Jahr 1850 ihren letzten großen Höchststand. Seitdem hat die globale Mitteltemperatur um 0,8 °C zugenommen. Die Gletscher reagierten darauf mit einem deutlichen Rückgang ihrer Masse, Länge und Fläche: Große Alpengletscher büßten bis zu 2,5 Kilometer ihrer Länge ein, und die gesamte Gletscherfläche der Alpen verringerte sich zwischen 1850 und 2010 um 50 bis 60 Prozent. Im Durchschnitt entspricht das seit 1850 einem Flächenverlust von 0,34 Prozent pro Jahr.
+          </p>
+          <p>
+            Allerdings verlief die Erwärmung nicht völlig gleichmäßig, sondern wurde von kühleren Phasen unterbrochen. In solchen Abkühlungsphasen stießen die Alpengletscher um 1890, in den 1920er-Jahren und zuletzt in den 1970er-Jahren (zwischen 1960 und 1980) noch einmal vor. Als Ursache für die Abkühlung in den 1960er- und 1970er-Jahren gilt die sogenannte „globale Verdunkelung“ (<em>global dimming</em>): Starke Luftverschmutzung durch menschliche Emissionen reflektierte damals einen größeren Teil der Sonnenstrahlung zurück in den Weltraum. Seitdem hat sich der Eisverlust stark beschleunigt: Von 1973 bis 2000 betrug der jährliche Flächenschwund in den Alpen 0,6 Prozent pro Jahr, und im ersten Jahrzehnt dieses Jahrtausends verdoppelte er sich sogar auf 1,2 Prozent pro Jahr. Auch weltweite Messreihen des World Glacier Monitoring Service (WGMS) bestätigen, dass sich die Massenverluste in den letzten Jahrzehnten vervielfacht haben.
+          </p>
+          <p>
+            Hinzu kommt die Trägheit der Gletscher: Weil sich Eisdicke und Fläche nur zeitlich verzögert an das Klima anpassen, hinken die Gletscher der aktuellen Erwärmung hinterher. Selbst wenn die Erwärmung sofort gestoppt würde, würden die Gletscher noch über Jahre bis Jahrzehnte weiter schrumpfen und weitere 25 bis 65 Prozent ihrer Fläche verlieren, bis sie im Gleichgewicht mit dem heutigen Klima wären.
+          </p>
+          <p>
+            Für die Zukunft bis zum Jahr 2100 berechnet der Weltklimarat (IPCC) je nach Treibhausgasausstoß eine Erwärmung von 1,5 °C (optimistisches Szenario) bis zu 4,8 °C (pessimistisches Szenario). Dadurch schrumpft die heutige Gletscherfläche in den Alpen bis 2100 voraussichtlich um 65 bis 90 Prozent. Zwar werden die Alpen Ende des Jahrhunderts nicht völlig eisfrei sein, doch bei starker Erwärmung bleiben nur kleine Reste der heute größten Gletscher übrig. Wie schnell genau das Eis schmilzt, ist jedoch mit Unsicherheiten behaftet: Unsicher sind vor allem die künftige Klimaentwicklung (Treibhausgasemissionen), die exakte Verteilung der Eisdicke, die Berechnung der Eisbewegung (Eisdynamik) sowie schwer vorhersagbare Effekte wie eine zunehmende Schuttbedeckung auf dem Eis.
+          </p>
+        </article>
+        <div class="apa-citation-box">
+          <strong>Quelle (APA 7):</strong> Hagg, W. (2020). <em>Gletscherkunde und Glazialgeomorphologie</em> (Kap. 8.4, S. 122–124). Springer Spektrum.<br />
+          <em>Hinweis: Dieser Lesetext wurde auf Grundlage der angegebenen Fachliteratur mithilfe von KI didaktisch für die 8./9. Jahrgangsstufe aufbereitet.</em>
+        </div>
+      </div>
+
+      <!-- TEXT 3 -->
+      <div class="reading-panel" id="reading-panel-3">
+        <article class="reading-article" id="article-3">
+          <div class="reading-article-header">
+            <h3>Text 3: Der Gletscher als Wasserspeicher</h3>
+            <span class="text-tag">Hydrologie &amp; Wasserhaushalt</span>
+          </div>
+          <p>
+            Gletscher sind wichtige natürliche Wasserspeicher, die Wasser auf zwei verschiedenen Zeitskalen umverteilen. Erstens wirken sie als <strong>saisonaler Wasserspeicher</strong> innerhalb eines Jahres: Sie halten den Niederschlag des Winters in fester Form als Schnee und Eis zurück und geben ihn während der warmen Schmelzperiode bis in den Spätsommer hinein als flüssiges Schmelzwasser an die Flüsse ab. Besonders in Gebieten mit trockenen Sommern – wie beispielsweise in Teilen Zentralasiens für die Bewässerungslandwirtschaft – sichert dieses Schmelzwasser die Wasserversorgung dann, wenn die normale Winterschneedecke längst abgeschmolzen ist.
+          </p>
+          <p>
+            Zweitens speichern Gletscher Wasser durch Veränderungen ihrer Größe auch über <strong>mehrjährige Zeiträume</strong>: In kühlen Klimaphasen bauen sie ihre Eisrücklagen auf und wachsen, in heißen Jahren geben sie diese Reserven wieder als zusätzliches Schmelzwasser ab und verlieren an Masse und Volumen. Dadurch garantieren Gletscher in den gespeisten Flüssen eine verlässliche Mindestwassermenge. Flüsse mit Gletschern im Einzugsgebiet führen immer Wasser – bei kühlem Regenwetter stammt es aus dem Niederschlag, bei heißem Trockenwetter aus der Eisschmelze. Diese konstante Mindestwassermenge ist für die <strong>Wasserkraft</strong>, die <strong>Schifffahrt</strong> und die <strong>Industrie</strong> von enormer Bedeutung.
+          </p>
+          <p>
+            Eine besondere Rolle spielt dabei das <strong>Firngebiet</strong>. Das Firngebiet ist der obere Bereich eines Gletschers oberhalb der Gleichgewichtslinie, in dem der Schnee mindestens einen Sommer überdauert und sich über mehrere Jahre langsam zu körnigem Firn und schließlich zu Gletschereis verdichtet. Wie ein Schwamm wirkt das Firngebiet als <strong>hydrologischer Puffer</strong>, der Schmelzwasser und Regen zunächst zwischenspeichert und verzögert abgibt. Steigt durch die Klimaerwärmung die Gleichgewichtslinie in größere Höhen an, verkleinern sich die Firngebiete. Dadurch geht diese Pufferwirkung verloren, und die Tagesschwankungen des Abflusses zwischen Tag und Nacht vergrößern sich noch weiter.
+          </p>
+        </article>
+        <div class="apa-citation-box">
+          <strong>Quelle (APA 7):</strong> Hagg, W. (2020). <em>Gletscherkunde und Glazialgeomorphologie</em> (Kap. 8.5.2, S. 125–126). Springer Spektrum.<br />
+          <em>Hinweis: Dieser Lesetext wurde auf Grundlage der angegebenen Fachliteratur mithilfe von KI didaktisch für die 8./9. Jahrgangsstufe aufbereitet.</em>
+        </div>
+      </div>
+
+      <!-- TEXT 4 -->
+      <div class="reading-panel" id="reading-panel-4">
+        <article class="reading-article" id="article-4">
+          <div class="reading-article-header">
+            <h3>Text 4: Abflussentwicklung</h3>
+            <span class="text-tag">Phasen a–e &amp; Abflussregime</span>
+          </div>
+          <p>
+            Wenn sich das Klima erwärmt und die Massenbilanz der Gletscher über mehrere Jahre negativ wird, verändert sich die Menge des Schmelzwassers (der Abfluss) in fünf typischen Phasen (Phase a bis e): In <strong>Phase a</strong> befindet sich der Gletscher in einem stabilen Klima im Gleichgewicht – Gewinn durch Schneefall und Verlust durch Schmelze halten sich die Waage (Ausgangsniveau). Setzt die Erwärmung ein, steigt die Gleichgewichtslinie und die Eisreserven werden abgebaut: In <strong>Phase b</strong> steigt der Abfluss während und nach der Erwärmung stark an, sodass zunächst ein Überangebot an Schmelzwasser entsteht, bis ein Höchstwert erreicht ist.
+          </p>
+          <p>
+            Mit einer zeitlichen Verzögerung schrumpft jedoch die Gletscherfläche immer stärker. Ab diesem Wendepunkt überwiegt der Flächenverlust die höheren Schmelzraten, und die Wassermenge geht wieder zurück: In <strong>Phase c</strong> sinkt der Abfluss zwar schon, liegt aber immer noch über dem ursprünglichen Ausgangsniveau. Schmilzt der Gletscher weiter, reicht seine verkleinerte Fläche nicht mehr aus, um die frühere Wassermenge zu liefern: In <strong>Phase d</strong> sinkt der Abfluss unter das Ausgangsniveau ab. Passt sich die Gletscherfläche schließlich an das neue, wärmere Klima an, pendelt sich die Eisschmelze in <strong>Phase e</strong> auf einem niedrigeren neuen Gleichgewicht ein (bei vollständigem Verschwinden des Gletschers geht die Eisschmelze gegen null).
+          </p>
+          <p>
+            In weniger stark vergletscherten Gebirgen wie den <strong>Alpen ist dieser Höchstwert des Abflusses heute wahrscheinlich bereits überschritten</strong>, während in sehr stark vergletscherten Hochgebirgen die Abflüsse zunächst noch weiter ansteigen. Durch den fortgesetzten Gletscherschwund verschwinden langfristig sowohl die saisonale als auch die mehrjährige Speicherwirkung. Die Wasserführung der Flüsse wird dann fast nur noch direkt von den Niederschlägen gesteuert. Im Jahresverlauf führt eine frühere und stärkere Schneeschmelze zu ausgeprägten <strong>Frühjahrshochwassern</strong>, während im Hoch- und Spätsommer häufiger <strong>sommerliche Niedrigwasser</strong> und Wasserdefizite auftreten. Am Vernagtferner in den Ötztaler Alpen ist diese Verschiebung bereits messbar: Von 1974 bis 2011 verdoppelte sich zwar die jährliche Abflussmenge mit den größten Anstiegen in den Monaten Mai und Juni, doch in den Sommermonaten Juli bis September nimmt die Wasserführung bereits ab.
+          </p>
+        </article>
+        <div class="apa-citation-box">
+          <strong>Quelle (APA 7):</strong> Hagg, W. (2020). <em>Gletscherkunde und Glazialgeomorphologie</em> (Kap. 8.5.2, S. 126–127). Springer Spektrum.<br />
+          <em>Hinweis: Dieser Lesetext wurde auf Grundlage der angegebenen Fachliteratur mithilfe von KI didaktisch für die 8./9. Jahrgangsstufe aufbereitet.</em>
+        </div>
+      </div>
+
+      <!-- TEXT 5 -->
+      <div class="reading-panel" id="reading-panel-5">
+        <article class="reading-article" id="article-5">
+          <div class="reading-article-header">
+            <h3>Text 5: Gefahren und Weltweite Folgen</h3>
+            <span class="text-tag">Naturgefahren &amp; Meeresspiegel</span>
+          </div>
+          <p>
+            Der Gletscherschwund hat nicht nur Folgen für die Wasserführung der Flüsse, sondern verstärkt vor Ort im Hochgebirge auch Naturgefahren. Dort, wo Gletscher durch ihre abtragende Wirkung (Erosion) Felshänge steil ausgeschürft haben, werden diese Hänge beim Abschmelzen des Eises instabil. Weil die stützende Wirkung der Eismasse fehlt, können <strong>Felsstürze</strong> ausgelöst werden. Ein deutliches Beispiel dafür ist der Untere Grindelwaldgletscher: Dort sank die Eisoberfläche seit 1860 um rund 300 Meter ein, was im Jahr 2006 einen massiven Felssturz auslöste.
+          </p>
+          <p>
+            Zudem bleiben beim Rückschmelzen der Gletscher im Gletschervorfeld große Flächen aus lockerem, unverfestigtem und unbewachsenem Gesteinsschutt zurück. Trifft Starkregen auf dieses Lockermaterial, vermischt sich das Wasser mit dem Schutt zu einem <strong>Murgang</strong>. Ein Murgang fließt ähnlich zäh wie Beton, besitzt wegen seiner hohen Dichte eine enorme Zerstörungskraft und tritt in den Alpen durch den Gletscherschwund immer häufiger auf.
+          </p>
+          <p>
+            Auf weltweiter Ebene trägt das Abschmelzen der Gletscher zum <strong>Anstieg des Meeresspiegels</strong> bei. Alle Gebirgsgletscher und Eiskappen der Erde (ohne die beiden großen Eisschilde in Grönland und der Antarktis) bedecken zusammen rund 700.000 Quadratkilometer. Zwischen 1961 und 2016 verursachte ihr Abschmelzen 25 bis 30 Prozent des gesamten Meeresspiegelanstiegs von 2,6 bis 2,9 Millimetern pro Jahr – das war etwa ebenso viel wie Grönland und deutlich mehr als die Antarktis. Würden alle Gebirgsgletscher der Erde vollständig schmelzen, würde der Meeresspiegel um 0,4 Meter ansteigen (zum Vergleich: beim Grönländischen Inlandeis wären es 7,3 Meter und beim Antarktischen Eisschild 56,6 bis 56,7 Meter, wobei deren vollständiges Abschmelzen allerdings Jahrtausende dauern würde). Künftig wird der Anteil der großen Eisschilde am Meeresspiegelanstieg zunehmen, weil bei den Gebirgsgletschern immer weniger Eis übrig bleibt.
+          </p>
+        </article>
+        <div class="apa-citation-box">
+          <strong>Quelle (APA 7):</strong> Hagg, W. (2020). <em>Gletscherkunde und Glazialgeomorphologie</em> (Kap. 8.5.1 &amp; 8.5.3, S. 125, 127). Springer Spektrum.<br />
+          <em>Hinweis: Dieser Lesetext wurde auf Grundlage der angegebenen Fachliteratur mithilfe von KI didaktisch für die 8./9. Jahrgangsstufe aufbereitet.</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEITE 2: MODELL ==================== -->
+    <section class="page-section" id="page-modell">
+      <div class="section-header">
+        <h2>2) Modell: Alpenentstehung, Eisverlust &amp; Abflusskurve</h2>
+        <span class="section-time-badge">Richtzeit: 22 Minuten</span>
+      </div>
+
+      <div class="lock-banner">
+        Die Bearbeitungszeit ist beendet. Eingaben und Regler auf dieser Seite sind jetzt gesperrt.
+      </div>
+
+      <!-- BAUKASTEN ZU TEXT 1 -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Baukasten zu Text 1: Alpenentstehung (B1–B4)</h3>
+          <span class="source-chip">Text 1</span>
+        </div>
+
+        <h4>B1: Welche Kontinentalplatte lag auf welcher Seite?</h4>
+        <div class="form-grid-2" style="margin-bottom: 1.2rem;">
+          <div>
+            <label class="field-label" for="b1-nord">Nordseite</label>
+            <select id="b1-nord" class="lockable-input">
+              <option value="">– Bitte Platte auswählen –</option>
+              <option value="Adriatische Mikroplatte">Adriatische Mikroplatte</option>
+              <option value="Europäische Platte">Europäische Platte</option>
+              <option value="Indische Platte">Indische Platte</option>
+              <option value="Nordamerikanische Platte">Nordamerikanische Platte</option>
+              <option value="Pazifische Platte">Pazifische Platte</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="b1-sud">Südseite</label>
+            <select id="b1-sud" class="lockable-input">
+              <option value="">– Bitte Platte auswählen –</option>
+              <option value="Adriatische Mikroplatte">Adriatische Mikroplatte</option>
+              <option value="Europäische Platte">Europäische Platte</option>
+              <option value="Indische Platte">Indische Platte</option>
+              <option value="Nordamerikanische Platte">Nordamerikanische Platte</option>
+              <option value="Pazifische Platte">Pazifische Platte</option>
+            </select>
+          </div>
+        </div>
+
+        <h4>B2: Bringe die fünf Schritte der Alpenentstehung in die richtige Reihenfolge (1 = zuerst bis 5 = zuletzt)</h4>
+        <div class="order-list" id="b2-order-list" style="margin-bottom: 1.2rem;">
+          <!-- Wird per JS gemischt gerendert -->
+        </div>
+
+        <h4>B3: Interaktiver Querschnitt – Einengung der Gesteinsschichten</h4>
+        <p style="font-size: 0.94rem; margin: 0 0 0.45rem 0;">
+          Bewege den Regler, um die vier farbigen Gesteinsschichten zwischen der Platte Nord und der Platte Süd um bis zu 50 % einzuengen.
+        </p>
+        <div class="slider-row">
+          <label for="b3-slider" style="font-weight: 700;">Einengung der Schichten:</label>
+          <input type="range" id="b3-slider" class="lockable-input" min="0" max="50" value="0" step="1" oninput="updateB3Svg(this.value)" />
+          <span class="slider-badge" id="b3-val-badge">0 %</span>
+        </div>
+        <div class="svg-stage">
+          <svg id="svg-b3" viewBox="0 0 660 250" role="img" aria-label="Querschnitt durch vier Gesteinsschichten zwischen Platte Nord und Platte Süd">
+            <defs>
+              <pattern id="pat-kalk" width="14" height="10" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="5" x2="14" y2="5" stroke="#854d0e" stroke-width="1" opacity="0.45" />
+                <line x1="7" y1="0" x2="7" y2="5" stroke="#854d0e" stroke-width="1" opacity="0.45" />
+              </pattern>
+              <pattern id="pat-sand" width="10" height="10" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.1" fill="#0369a1" opacity="0.55" />
+                <circle cx="8" cy="8" r="1.1" fill="#0369a1" opacity="0.55" />
+              </pattern>
+              <pattern id="pat-ton" width="12" height="6" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="3" x2="8" y2="3" stroke="#6b21a8" stroke-width="1.2" opacity="0.5" />
+              </pattern>
+              <pattern id="pat-kristallin" width="12" height="12" patternUnits="userSpaceOnUse">
+                <path d="M 3,3 L 7,7 M 7,3 L 3,7" stroke="#115e59" stroke-width="1.2" opacity="0.5" />
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="660" height="250" fill="#f8fafc" />
+            <!-- Höhen-Hilfslinie -->
+            <line x1="120" y1="92" x2="540" y2="92" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5" />
+            <text x="330" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Querschnitt: Vier abgelagerte Gesteinsschichten zwischen den Kontinentalplatten</text>
+
+            <!-- Untergrund -->
+            <rect x="0" y="202" width="660" height="48" fill="#cbd5e1" />
+            <text x="330" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Tieferer Untergrund / Erdmantel</text>
+
+            <!-- Vier gefaltete Schichten (werden per JS gezeichnet) -->
+            <g id="b3-layers-group"></g>
+
+            <!-- Platte Nord (links) -->
+            <g id="b3-plate-north">
+              <rect x="12" y="68" width="112" height="134" rx="6" fill="#005ab5" stroke="#0f172a" stroke-width="2" />
+              <text x="68" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Platte Nord</text>
+              <text x="68" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0f2fe">Schub ➔</text>
+            </g>
+            <!-- Platte Süd (rechts) -->
+            <g id="b3-plate-south">
+              <rect x="536" y="68" width="112" height="134" rx="6" fill="#882255" stroke="#0f172a" stroke-width="2" />
+              <text x="592" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Platte Süd</text>
+              <text x="592" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fce7f3">⬅ Schub</text>
+            </g>
+          </svg>
+        </div>
+        <div style="margin-bottom: 1.2rem;">
+          <label class="field-label" for="b3-text">Beschreibe in 1–2 Sätzen, was mit den Schichten passiert.</label>
+          <textarea id="b3-text" class="lockable-input" placeholder="Deine Beobachtung zu den vier Gesteinsschichten..."></textarea>
+        </div>
+
+        <h4>B4: Mit Bezug auf B3 → Was für ein Gebirge sind die Alpen?</h4>
+        <div class="radio-group" role="radiogroup" aria-label="Gebirgstyp der Alpen">
+          <label class="radio-pill">
+            <input type="radio" name="b4-type" class="lockable-input" value="Faltengebirge" />
+            <span>Faltengebirge</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="b4-type" class="lockable-input" value="Vulkangebirge" />
+            <span>Vulkangebirge</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="b4-type" class="lockable-input" value="Bruchschollengebirge" />
+            <span>Bruchschollengebirge</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- MODELL 1: WIE VIEL EIS BLEIBT? -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Modell 1: „Wie viel Eis bleibt?“</h3>
+          <span class="source-chip">Text 2</span>
+        </div>
+
+        <div class="stage-buttons" role="group" aria-label="Zeitstufe auswählen">
+          <button type="button" class="stage-btn lockable-input active" id="m1-btn-1850" onclick="setM1Stage('1850')">1850 (Hochstand)</button>
+          <button type="button" class="stage-btn lockable-input" id="m1-btn-heute" onclick="setM1Stage('heute')">Heute (2010)</button>
+          <button type="button" class="stage-btn lockable-input" id="m1-btn-2100" onclick="setM1Stage('2100')">Ende des Jahrhunderts (2100)</button>
+        </div>
+
+        <div class="slider-row" id="m1-slider-row">
+          <label for="m1-temp-slider" style="font-weight: 700;">Erwärmung bis 2100:</label>
+          <input type="range" id="m1-temp-slider" class="lockable-input" min="1.5" max="4.8" step="0.1" value="2.5" disabled oninput="updateM1Temp(this.value)" />
+          <span class="slider-badge" id="m1-temp-badge">+2,5 °C</span>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="svg-m1" viewBox="0 0 660 280" role="img" aria-label="Alpental mit Gletscherzunge und gestrichelter Markierung für den Eisrand um 1850">
+            <defs>
+              <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd" />
+                <stop offset="100%" stop-color="#f0f9ff" />
+              </linearGradient>
+              <linearGradient id="ice-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#dbeafe" />
+              </linearGradient>
+            </defs>
+            <!-- Himmel -->
+            <rect x="0" y="0" width="660" height="280" fill="url(#sky-grad)" />
+            <!-- Hintere Gipfel -->
+            <polygon points="150,150 265,30 375,140" fill="#94a3b8" />
+            <polygon points="295,145 415,24 530,155" fill="#64748b" />
+            <!-- Schneekappen -->
+            <polygon points="265,30 238,62 256,58 267,69 280,57 293,63" fill="#ffffff" />
+            <polygon points="415,24 385,60 403,55 417,67 431,54 446,61" fill="#ffffff" />
+
+            <!-- Talflanken links und rechts -->
+            <polygon points="0,280 0,42 175,132 330,280" fill="#475569" />
+            <polygon points="660,280 660,55 485,138 330,280" fill="#334155" />
+
+            <!-- Eisfreies Gletschervorfeld / Schutt -->
+            <polygon points="85,280 220,92 440,92 575,280" fill="#cbd5e1" />
+            <!-- Moränen-Spuren -->
+            <path d="M 185,222 L 222,95 M 475,222 L 438,95" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4,4" />
+
+            <!-- Schmelzwasserbach im Tal -->
+            <path id="m1-river" d="M 330 224 Q 318 250 336 280" stroke="#005ab5" stroke-width="6" fill="none" stroke-linecap="round" />
+
+            <!-- Gletscherzunge -->
+            <path id="m1-glacier-body" d="M 225,88 Q 330,78 435,88 L 468,222 Q 330,242 192,222 Z" fill="url(#ice-grad)" stroke="#005ab5" stroke-width="3" />
+            <!-- Fließlinien & Spalten auf dem Gletscher -->
+            <path id="m1-flow-lines" d="M 280,98 L 260,204 M 330,92 L 330,214 M 380,98 L 400,204" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6,5" fill="none" />
+
+            <!-- Gestrichelte Referenzlinie für den Eisrand um 1850 -->
+            <path d="M 186,222 Q 330,245 474,222" stroke="#882255" stroke-width="4" stroke-dasharray="10,6" fill="none" />
+            <rect x="195" y="246" width="270" height="25" rx="5" fill="#ffffff" stroke="#882255" stroke-width="2" />
+            <text x="330" y="263" text-anchor="middle" font-size="13" font-weight="800" fill="#882255">Gestrichelte Linie: Eisrand um 1850</text>
+
+            <!-- Oben-Anzeige der aktuellen Stufe -->
+            <rect x="14" y="12" width="380" height="32" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+            <text id="m1-stage-label" x="26" y="33" font-size="13.5" font-weight="800" fill="#0f172a">Zeitstufe: 1850 (Hochstand Kleine Eiszeit)</text>
+          </svg>
+        </div>
+
+        <div>
+          <label class="field-label" for="m1-observation">
+            Beobachtung <span style="font-weight: 400; color: var(--text-muted);">(Hinweis: Drücke zuerst auf „Ende des Jahrhunderts“ und bediene anschließend den Temperaturregler von 1,5 °C bis 4,8 °C.)</span>
+          </label>
+          <textarea id="m1-observation" class="lockable-input" placeholder="Beschreibe deine Beobachtung beim Verändern der Erwärmung..."></textarea>
+        </div>
+      </div>
+
+      <!-- MODELL 2: ZEICHNE DIE ABFLUSSKURVE -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Modell 2: „Zeichne die Abflusskurve“</h3>
+          <span class="source-chip">Text 4</span>
+        </div>
+        <p style="font-size: 0.94rem; background: var(--bg-subtle); padding: 0.7rem 0.9rem; border-left: 4px solid var(--accent-teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+          <strong>Kurze Erklärung:</strong> Abfluss = Schmelzwasser, höher = mehr Wasserverlust der Gletscher, gestrichelte Linie = früher (Ausgangsniveau = 100); Punkte a–e = Phasen aus Text 4; keine Jahreszahlen. Ziehe die fünf Punkte (a–e) mit Maus, Finger oder den Pfeiltasten senkrecht in die passende Höhe.
+        </p>
+
+        <div class="svg-stage">
+          <svg id="svg-m2" viewBox="0 0 660 295" style="touch-action: none;" role="img" aria-label="Interaktives Diagramm für die Abflusskurve der Phasen a bis e">
+            <defs>
+              <linearGradient id="curve-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#005ab5" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#005ab5" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="660" height="295" fill="#ffffff" />
+            <!-- Achsen -->
+            <line x1="80" y1="25" x2="80" y2="245" stroke="#0f172a" stroke-width="2.2" />
+            <line x1="80" y1="245" x2="620" y2="245" stroke="#0f172a" stroke-width="2.2" />
+
+            <!-- Y-Achsen-Beschriftung -->
+            <text x="24" y="135" transform="rotate(-90 24 135)" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">Abfluss (Schmelzwasser)</text>
+            <text x="72" y="45" text-anchor="end" font-size="12" font-weight="700" fill="#475569">hoch</text>
+            <text x="72" y="144" text-anchor="end" font-size="12.5" font-weight="800" fill="#b45309">100</text>
+            <text x="72" y="238" text-anchor="end" font-size="12" font-weight="700" fill="#475569">niedrig</text>
+
+            <!-- Vertikale Hilfslinien für a-e -->
+            <line x1="138" y1="30" x2="138" y2="245" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="245" y1="30" x2="245" y2="245" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="352" y1="30" x2="352" y2="245" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="459" y1="30" x2="459" y2="245" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="566" y1="30" x2="566" y2="245" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- Flächenfüllung unter Kurve -->
+            <path id="m2-area-path" d="M 138 140 L 245 140 L 352 140 L 459 140 L 566 140 L 566 245 L 138 245 Z" fill="url(#curve-fill)" />
+
+            <!-- Gestrichelte Referenzlinie = früher (100) -->
+            <line x1="80" y1="140" x2="620" y2="140" stroke="#b45309" stroke-width="2.5" stroke-dasharray="8,6" />
+            <text x="614" y="131" text-anchor="end" font-size="12" font-weight="800" fill="#b45309">gestrichelte Linie = früher (100)</text>
+
+            <!-- X-Achsen-Labels (nur Phasen a-e, keine Jahreszahlen) -->
+            <text x="138" y="270" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Phase a</text>
+            <text x="245" y="270" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Phase b</text>
+            <text x="352" y="270" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Phase c</text>
+            <text x="459" y="270" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Phase d</text>
+            <text x="566" y="270" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Phase e</text>
+
+            <!-- Kurvenpfad -->
+            <path id="m2-curve-path" d="M 138 140 L 245 140 L 352 140 L 459 140 L 566 140" fill="none" stroke="#005ab5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Ziehpunkte a-e -->
+            <g id="m2-points-group"></g>
+          </svg>
+        </div>
+
+        <div class="nudge-controls" id="m2-nudge-controls"></div>
+
+        <div style="margin-top: 0.95rem;">
+          <label class="field-label" for="m2-description">Beschreibe deine Kurve in zwei Sätzen und begründe mit Text 4.</label>
+          <textarea id="m2-description" class="lockable-input" placeholder="Satz 1: Verlauf deiner Kurve von Phase a bis e... Satz 2: Begründung mit Text 4..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEITE 3: AUFGABEN ==================== -->
+    <section class="page-section" id="page-aufgaben">
+      <div class="section-header">
+        <h2>3) Aufgaben (A1–A4) &amp; Zusatzaufgaben (A5–A6)</h2>
+        <span class="section-time-badge">Richtzeit: 11 Minuten</span>
+      </div>
+
+      <div class="lock-banner">
+        Die Bearbeitungszeit ist beendet. Antworten auf dieser Seite sind jetzt gesperrt.
+      </div>
+
+      <!-- A1 -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Aufgabe A1</h3>
+          <span class="source-chip">Text 2</span>
+        </div>
+        <p style="margin-top: 0;">Wie hat sich die jährliche Schwundrate der Alpengletscher seit 1850 entwickelt?</p>
+        <div class="radio-group" role="radiogroup" aria-label="Entwicklung der Schwundrate">
+          <label class="radio-pill">
+            <input type="radio" name="a1-rate" class="lockable-input" value="verlangsamt" />
+            <span>verlangsamt</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="a1-rate" class="lockable-input" value="beschleunigt" />
+            <span>beschleunigt</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="a1-rate" class="lockable-input" value="gleich" />
+            <span>gleich</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- A2 -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Aufgabe A2</h3>
+          <span class="source-chip">Text 4</span>
+        </div>
+        <p style="margin-top: 0;">Ordne den Phasen a–e jeweils die passende Entwicklung des Abflusses zu und entscheide, wie der Stand beim Höchstwert in den Alpen ist.</p>
+
+        <div class="match-row">
+          <label class="field-label" for="a2-phase-a">Phase a</label>
+          <select id="a2-phase-a" class="lockable-input">
+            <option value="">– Bitte zuordnen –</option>
+            <option value="Abfluss sinkt unter das Ausgangsniveau">Abfluss sinkt unter das Ausgangsniveau</option>
+            <option value="Abfluss steigt">Abfluss steigt</option>
+            <option value="neues Gleichgewicht">neues Gleichgewicht</option>
+            <option value="Gleichgewichtszustand (Ausgangsniveau)">Gleichgewichtszustand (Ausgangsniveau)</option>
+            <option value="Abfluss sinkt, liegt aber noch über dem Ausgangsniveau">Abfluss sinkt, liegt aber noch über dem Ausgangsniveau</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <label class="field-label" for="a2-phase-b">Phase b</label>
+          <select id="a2-phase-b" class="lockable-input">
+            <option value="">– Bitte zuordnen –</option>
+            <option value="Abfluss sinkt unter das Ausgangsniveau">Abfluss sinkt unter das Ausgangsniveau</option>
+            <option value="Abfluss steigt">Abfluss steigt</option>
+            <option value="neues Gleichgewicht">neues Gleichgewicht</option>
+            <option value="Gleichgewichtszustand (Ausgangsniveau)">Gleichgewichtszustand (Ausgangsniveau)</option>
+            <option value="Abfluss sinkt, liegt aber noch über dem Ausgangsniveau">Abfluss sinkt, liegt aber noch über dem Ausgangsniveau</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <label class="field-label" for="a2-phase-c">Phase c</label>
+          <select id="a2-phase-c" class="lockable-input">
+            <option value="">– Bitte zuordnen –</option>
+            <option value="Abfluss sinkt unter das Ausgangsniveau">Abfluss sinkt unter das Ausgangsniveau</option>
+            <option value="Abfluss steigt">Abfluss steigt</option>
+            <option value="neues Gleichgewicht">neues Gleichgewicht</option>
+            <option value="Gleichgewichtszustand (Ausgangsniveau)">Gleichgewichtszustand (Ausgangsniveau)</option>
+            <option value="Abfluss sinkt, liegt aber noch über dem Ausgangsniveau">Abfluss sinkt, liegt aber noch über dem Ausgangsniveau</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <label class="field-label" for="a2-phase-d">Phase d</label>
+          <select id="a2-phase-d" class="lockable-input">
+            <option value="">– Bitte zuordnen –</option>
+            <option value="Abfluss sinkt unter das Ausgangsniveau">Abfluss sinkt unter das Ausgangsniveau</option>
+            <option value="Abfluss steigt">Abfluss steigt</option>
+            <option value="neues Gleichgewicht">neues Gleichgewicht</option>
+            <option value="Gleichgewichtszustand (Ausgangsniveau)">Gleichgewichtszustand (Ausgangsniveau)</option>
+            <option value="Abfluss sinkt, liegt aber noch über dem Ausgangsniveau">Abfluss sinkt, liegt aber noch über dem Ausgangsniveau</option>
+          </select>
+        </div>
+        <div class="match-row" style="margin-bottom: 0.95rem;">
+          <label class="field-label" for="a2-phase-e">Phase e</label>
+          <select id="a2-phase-e" class="lockable-input">
+            <option value="">– Bitte zuordnen –</option>
+            <option value="Abfluss sinkt unter das Ausgangsniveau">Abfluss sinkt unter das Ausgangsniveau</option>
+            <option value="Abfluss steigt">Abfluss steigt</option>
+            <option value="neues Gleichgewicht">neues Gleichgewicht</option>
+            <option value="Gleichgewichtszustand (Ausgangsniveau)">Gleichgewichtszustand (Ausgangsniveau)</option>
+            <option value="Abfluss sinkt, liegt aber noch über dem Ausgangsniveau">Abfluss sinkt, liegt aber noch über dem Ausgangsniveau</option>
+          </select>
+        </div>
+
+        <label class="field-label">Höchstwert in den Alpen:</label>
+        <div class="radio-group" role="radiogroup" aria-label="Höchstwert in den Alpen">
+          <label class="radio-pill">
+            <input type="radio" name="a2-peak" class="lockable-input" value="noch nicht erreicht" />
+            <span>noch nicht erreicht</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="a2-peak" class="lockable-input" value="bereits überschritten" />
+            <span>bereits überschritten</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- A3 -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Aufgabe A3</h3>
+          <span class="source-chip">Text 4</span>
+        </div>
+        <p style="margin-top: 0;">Ordne die folgenden Entwicklungen zeitlich in <strong>zuerst</strong> oder <strong>später</strong> ein.</p>
+        <div class="match-row">
+          <label class="field-label" for="a3-item-1">Jahresabfluss Mai/Juni steigt</label>
+          <select id="a3-item-1" class="lockable-input">
+            <option value="">– Bitte einordnen –</option>
+            <option value="zuerst">zuerst</option>
+            <option value="später">später</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <label class="field-label" for="a3-item-2">sommerliche Niedrigwasser häufen sich</label>
+          <select id="a3-item-2" class="lockable-input">
+            <option value="">– Bitte einordnen –</option>
+            <option value="zuerst">zuerst</option>
+            <option value="später">später</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <label class="field-label" for="a3-item-3">nur noch Niederschläge bestimmen die Wassermenge</label>
+          <select id="a3-item-3" class="lockable-input">
+            <option value="">– Bitte einordnen –</option>
+            <option value="zuerst">zuerst</option>
+            <option value="später">später</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- A4 -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Aufgabe A4</h3>
+          <span class="source-chip">Text 3 und 4</span>
+        </div>
+        <label class="field-label" for="a4-text">
+          Nenne die Bereiche, für die die Mindestwassermenge durch Gletscher von großer Bedeutung ist, und erkläre das Problem, das künftig durch sommerliches Niedrigwasser entsteht.
+        </label>
+        <textarea id="a4-text" class="lockable-input" placeholder="Deine Antwort zu Aufgabe A4..."></textarea>
+      </div>
+
+      <!-- Zusatz A5 -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Zusatzaufgabe A5</h3>
+          <span class="source-chip">Text 2</span>
+        </div>
+        <label class="field-label" for="a5-text">
+          Nenne zwei Gründe, warum Prognosen zur künftigen Gletscherentwicklung unsicher sind, und gib die berechnete Spanne für den Flächenverlust in den Alpen bis 2100 an.
+        </label>
+        <textarea id="a5-text" class="lockable-input" placeholder="Deine Antwort zu Zusatzaufgabe A5..."></textarea>
+      </div>
+
+      <!-- Zusatz A6 -->
+      <div class="card-box">
+        <div class="card-header-row">
+          <h3>Zusatzaufgabe A6</h3>
+          <span class="source-chip">Text 2</span>
+        </div>
+        <label class="field-label" for="a6-text">
+          Eine Person aus der Klasse behauptet: <em>„In den 1970ern sind aber die Gletscher gewachsen, also gibt es doch gar keinen Klimawandel!“</em> Nimm mithilfe von Text 2 fachlich Stellung.
+        </label>
+        <textarea id="a6-text" class="lockable-input" placeholder="Deine fachliche Stellungnahme zu Zusatzaufgabe A6..."></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== SEITE 4: PLAKAT-STUDIO (CANVA/POWERPOINT-DUMMY FÜR KLASSE 6) ==================== -->
+    <section class="page-section" id="page-plakat">
+      <div class="section-header">
+        <h2>4) Erklärplakat gestalten (für die 6. Klasse)</h2>
+        <span class="section-time-badge">Richtzeit: 15 Minuten</span>
+      </div>
+
+      <div class="lock-banner">
+        Die Bearbeitungszeit ist beendet. Das Plakat kann nicht mehr bearbeitet werden (Drucken/Herunterladen bleibt möglich).
+      </div>
+
+      <div class="poster-studio">
+        <!-- Linke Spalte: Plakat-Studio Werkzeuge -->
+        <div class="poster-editor-col">
+          <div class="card-box">
+            <div class="card-header-row">
+              <h3>🎨 Plakat-Studio (für Klasse 6)</h3>
+              <span class="source-chip">Text 1–5</span>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <label class="field-label" for="poster-title-input">Überschrift des Plakats</label>
+              <input type="text" id="poster-title-input" class="lockable-input" maxlength="58" placeholder="z. B. Warum schmelzen die Alpengletscher?" oninput="updatePosterPreview()" />
+              <div class="char-hint"><span>Große Hauptüberschrift für die 6. Klasse</span><span id="cnt-title">0 / 58</span></div>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <label class="field-label" for="poster-subtitle-input">Unterzeile / Themen-Banner (optional)</label>
+              <input type="text" id="poster-subtitle-input" class="lockable-input" maxlength="65" placeholder="z. B. Wusstest du schon? Fakten über Eis und Wasser" oninput="updatePosterPreview()" />
+              <div class="char-hint"><span>Kurzer Einstieg unter dem Titel</span><span id="cnt-subtitle">0 / 65</span></div>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <label class="field-label" for="poster-stmt-1">Kernaussage 1 (mit Zahl aus dem Text)</label>
+              <input type="text" id="poster-stmt-1" class="lockable-input" maxlength="110" placeholder="Erster wichtiger Fakt (z. B. mit Jahres- oder Prozentzahl)..." oninput="updatePosterPreview()" />
+              <div class="char-hint"><span>Infokarte 1 auf dem Plakat</span><span id="cnt-stmt-1">0 / 110</span></div>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <label class="field-label" for="poster-stmt-2">Kernaussage 2</label>
+              <input type="text" id="poster-stmt-2" class="lockable-input" maxlength="110" placeholder="Zweiter wichtiger Fakt einfach erklärt..." oninput="updatePosterPreview()" />
+              <div class="char-hint"><span>Infokarte 2 auf dem Plakat</span><span id="cnt-stmt-2">0 / 110</span></div>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <label class="field-label" for="poster-stmt-3">Kernaussage 3</label>
+              <input type="text" id="poster-stmt-3" class="lockable-input" maxlength="110" placeholder="Dritter wichtiger Fakt (Folge oder Bedeutung)..." oninput="updatePosterPreview()" />
+              <div class="char-hint"><span>Infokarte 3 auf dem Plakat</span><span id="cnt-stmt-3">0 / 110</span></div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <label class="field-label" for="poster-question-input">Frage an die Lesenden</label>
+              <input type="text" id="poster-question-input" class="lockable-input" maxlength="90" placeholder="z. B. Was passiert im Sommer, wenn das Gletschereis fehlt?" oninput="updatePosterPreview()" />
+              <div class="char-hint"><span>Mitmach-Frage unten auf dem Plakat</span><span id="cnt-question">0 / 90</span></div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <label class="field-label">Plakat-Layout wählen</label>
+              <div class="layout-selector">
+                <button type="button" class="layout-btn lockable-input active" data-layout="classic" onclick="setPosterLayout('classic')">▤ Stapel-Karten</button>
+                <button type="button" class="layout-btn lockable-input" data-layout="grid" onclick="setPosterLayout('grid')">⊞ Infografik-Raster</button>
+                <button type="button" class="layout-btn lockable-input" data-layout="timeline" onclick="setPosterLayout('timeline')">➤ Schritte-Band</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <label class="field-label">Motivauswahl (inklusive Themenfarben)</label>
+              <div class="motif-selector">
+                <button type="button" class="motif-btn lockable-input active" data-motif="gletscher" onclick="setPosterMotif('gletscher')">🏔️ Gletscher<br /><small>(Gletscherblau)</small></button>
+                <button type="button" class="motif-btn lockable-input" data-motif="schichten" onclick="setPosterMotif('schichten')">🪨 Schichten<br /><small>(Goldocker)</small></button>
+                <button type="button" class="motif-btn lockable-input" data-motif="abfluss" onclick="setPosterMotif('abfluss')">💧 Abflusskurve<br /><small>(Blaugrün)</small></button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <label class="field-label">Sticker-Symbol für dein Plakat</label>
+              <div class="symbol-picker">
+                <button type="button" class="symbol-btn lockable-input active" data-sym="🏔️" onclick="setPosterSymbol('🏔️')">🏔️ Gebirge</button>
+                <button type="button" class="symbol-btn lockable-input" data-sym="❄️" onclick="setPosterSymbol('❄️')">❄️ Eis</button>
+                <button type="button" class="symbol-btn lockable-input" data-sym="💧" onclick="setPosterSymbol('💧')">💧 Wasser</button>
+                <button type="button" class="symbol-btn lockable-input" data-sym="🌡️" onclick="setPosterSymbol('🌡️')">🌡️ Wärme</button>
+                <button type="button" class="symbol-btn lockable-input" data-sym="⚠️" onclick="setPosterSymbol('⚠️')">⚠️ Gefahr</button>
+                <button type="button" class="symbol-btn lockable-input" data-sym="🌊" onclick="setPosterSymbol('🌊')">🌊 Meer</button>
+                <button type="button" class="symbol-btn lockable-input" data-sym="🧭" onclick="setPosterSymbol('🧭')">🧭 Erdzeit</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="poster-source-select">Auswahl der Quelle (APA-7 Kurznachweis)</label>
+              <select id="poster-source-select" class="lockable-input" onchange="updatePosterPreview()">
+                <option value="Text 1 – Alpenentstehung: Schönlaub, 2019, S. 6, 9, 12–13, 50–55, 57, 59, 63–64">Text 1 – Alpenentstehung (Schönlaub, 2019, S. 6, 9, 12–13, 50–55, 57, 59, 63–64)</option>
+                <option value="Text 2 – Der Eisverlust: Hagg, 2020, S. 122–124" selected>Text 2 – Der Eisverlust (Hagg, 2020, S. 122–124)</option>
+                <option value="Text 3 – Der Gletscher als Wasserspeicher: Hagg, 2020, S. 125–126">Text 3 – Der Gletscher als Wasserspeicher (Hagg, 2020, S. 125–126)</option>
+                <option value="Text 4 – Abflussentwicklung: Hagg, 2020, S. 126–127">Text 4 – Abflussentwicklung (Hagg, 2020, S. 126–127)</option>
+                <option value="Text 5 – Gefahren und Weltweite Folgen: Hagg, 2020, S. 125, 127">Text 5 – Gefahren und Weltweite Folgen (Hagg, 2020, S. 125, 127)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Hinweise & 4 Selbstcheck-Kästchen -->
+          <div class="card-box poster-tips-box">
+            <h3>💡 Hinweise &amp; Selbstcheck</h3>
+            <p style="font-size: 0.9rem; margin: 0 0 0.6rem 0; color: var(--text-muted);">
+              <strong>Tipp:</strong> Nutze konkrete <strong>Zahlen aus den Texten</strong> (z. B. Jahreszahlen, Prozentangaben, Meter oder Millimeter), damit dein Plakat für die 6. Klasse besonders anschaulich wird!
+            </p>
+            <div class="checkbox-list">
+              <label class="checkbox-item">
+                <input type="checkbox" id="poster-chk-1" class="lockable-input" />
+                <span>1. Überschrift und Unterzeile sind klar und für die 6. Klasse leicht verständlich.</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="poster-chk-2" class="lockable-input" />
+                <span>2. Alle drei Kernaussagen enthalten wichtige Fakten und Zahlen aus den Texten.</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="poster-chk-3" class="lockable-input" />
+                <span>3. Motiv, Sticker und APA-7-Quellenangabe passen zum Thema.</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="poster-chk-4" class="lockable-input" />
+                <span>4. Die Frage an die Lesenden regt zum Nachdenken und Mitreden an.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rechte Spalte: Echtes DIN-A4-Plakat Live-Vorschau + PDF/PNG Export -->
+        <div class="poster-preview-wrapper">
+          <div class="card-box poster-preview-card">
+            <h3 class="poster-preview-heading" style="text-align: center; margin-bottom: 0.75rem;">🖼️ Live-Vorschau (DIN-A4-Erklärplakat)</h3>
+
+            <div class="a4-poster-frame" id="a4-poster-preview">
+              <!-- Plakat-Kopfbereich -->
+              <div class="poster-hero-header" id="preview-banner">
+                <div class="poster-kicker-pill"><span id="preview-symbol-top">🏔️</span> GEOGRAPHIE-POSTER · KLASSE 6</div>
+                <h4 id="preview-title">Dein Plakat-Titel erscheint hier</h4>
+                <p class="poster-subtitle-line" id="preview-subtitle">Wusstest du schon? Spannende Fakten aus den Alpen</p>
+                <svg class="poster-hero-mountains" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
+                  <polygon points="0,30 55,6 115,30 185,3 255,30 330,8 400,30" fill="#ffffff" />
+                </svg>
+              </div>
+
+              <!-- Plakat-Mittelteil -->
+              <div class="poster-body-area">
+                <div class="poster-graphic-stage" id="preview-graphic-stage">
+                  <span class="poster-sticker-corner" id="preview-sticker">🏔️</span>
+                  <div id="preview-graphic-container"></div>
+                </div>
+
+                <div class="poster-cards-container" id="preview-cards-container">
+                  <div class="poster-info-card" id="preview-card-1">
+                    <div class="poster-num-badge" id="preview-badge-1">1</div>
+                    <div class="poster-card-text" id="preview-stmt-1">Deine erste Kernaussage mit einer Zahl aus dem Text ...</div>
+                  </div>
+                  <div class="poster-info-card" id="preview-card-2">
+                    <div class="poster-num-badge" id="preview-badge-2">2</div>
+                    <div class="poster-card-text" id="preview-stmt-2">Deine zweite Kernaussage ...</div>
+                  </div>
+                  <div class="poster-info-card" id="preview-card-3">
+                    <div class="poster-num-badge" id="preview-badge-3">3</div>
+                    <div class="poster-card-text" id="preview-stmt-3">Deine dritte Kernaussage ...</div>
+                  </div>
+                </div>
+
+                <div class="poster-callout-question" id="preview-question-box">
+                  <div class="poster-q-icon" id="preview-q-icon">?</div>
+                  <div class="poster-q-text" id="preview-question">Frage an die Lesenden: Deine Frage erscheint hier ...</div>
+                </div>
+              </div>
+
+              <!-- Plakat-Fußzeile -->
+              <div class="poster-footer-bar">
+                <span id="preview-source">Quelle: Text 2 – Der Eisverlust: Hagg, 2020, S. 122–124</span>
+                <span>DIN A4 · Geographie</span>
+              </div>
+            </div>
+
+            <div class="poster-action-bar" style="display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; margin-top: 1rem;">
+              <button type="button" class="btn btn-primary" onclick="printPosterA4()">🖨️ Als PDF speichern / drucken (nur A4)</button>
+              <button type="button" class="btn btn-teal" onclick="downloadPosterPNG()">⬇️ Direkter Download (PNG)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEITE 5: REFLEXION ==================== -->
+    <section class="page-section" id="page-reflexion">
+      <div class="section-header">
+        <h2>5) Reflexion (ohne Zeitlimit)</h2>
+        <span class="section-time-badge">Immer bedienbar nach Abschluss</span>
+      </div>
+
+      <div id="reflexion-locked-notice" class="card-box" style="background: var(--accent-amber-light); border-color: var(--accent-amber);">
+        <h3>🔒 Noch nicht freigeschaltet</h3>
+        <p style="margin-bottom: 0;">
+          Die Reflexion ist erst zugänglich, wenn die 60 Minuten abgelaufen sind oder du oben neben dem Timer auf <strong>„Fertig“</strong> geklickt und dies bestätigt hast.
+        </p>
+      </div>
+
+      <div id="reflexion-unlocked-content" style="display: none;">
+        <div class="card-box">
+          <h3>Checkliste 1: Was kann ich? (Lernziele)</h3>
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-goal-chk" value="Alpen entstanden" />
+              <span>Ich kann erklären, wie die Alpen entstanden sind.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-goal-chk" value="Gletscher schrumpfen" />
+              <span>Ich kann beschreiben, wie stark die Alpengletscher schrumpfen.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-goal-chk" value="Flüsse erst mit mehr, dann mit weniger Wasser" />
+              <span>Ich kann erklären, warum Flüsse erst mit mehr und dann mit weniger Wasser fließen.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-goal-chk" value="Prognosen unsicher" />
+              <span>Ich kann beurteilen, wie sicher Prognosen über die Zukunft sind.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-goal-chk" value="Text in Diagramm umsetzen" />
+              <span>Ich kann einen Text in ein Diagramm umsetzen.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-goal-chk" value="Plakat" />
+              <span>Ich kann mein Wissen in einem eigenen Erklärplakat darstellen.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3>Checkliste 2: Lernkontrolle zur Klausur</h3>
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-check-chk" value="Ich kann die Platten nennen, die die Alpen gebildet haben, und die Entstehung beschreiben." />
+              <span>Ich kann die Platten nennen, die die Alpen gebildet haben, und die Entstehung beschreiben.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-check-chk" value="Ich kann begründen, welcher Gebirgstyp die Alpen sind." />
+              <span>Ich kann begründen, welcher Gebirgstyp die Alpen sind.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-check-chk" value="Ich kenne die fünf Phasen a-e des Abflusses und kann die Kurve zeichnen/verstehen." />
+              <span>Ich kenne die fünf Phasen a-e des Abflusses und kann die Kurve zeichnen/verstehen.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-check-chk" value="Ich kann erklären, warum Gletscher Wasserspeicher sind und wofür Flüsse eine Mindestwassermenge benötigen." />
+              <span>Ich kann erklären, warum Gletscher Wasserspeicher sind und wofür Flüsse eine Mindestwassermenge benötigen.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-check-chk" value="Ich kenne die Gefahren von Eisverlust." />
+              <span>Ich kenne die Gefahren von Eisverlust.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-check-chk" value="Ich kann erklären, warum die Zukunftsprognosen unsicher sind." />
+              <span>Ich kann erklären, warum die Zukunftsprognosen unsicher sind.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" class="refl-check-chk" value="Ich kann erklären, inwiefern Grafiken und Modelle Vereinfachungen sind." />
+              <span>Ich kann erklären, inwiefern Grafiken und Modelle Vereinfachungen sind.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3>Offene Reflexionsfragen</h3>
+          <div style="margin-bottom: 1rem;">
+            <label class="field-label" for="refl-open-1">Was habe ich noch nicht verstanden?</label>
+            <textarea id="refl-open-1" placeholder="Notiere hier offene Fragen oder Themen, die du noch einmal wiederholen möchtest..."></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="refl-open-2">Was hat mir diese digitale Probeklausur im Vergleich zu Papier erleichtert oder erschwert?</label>
+            <textarea id="refl-open-2" placeholder="Reflektiere deine Erfahrungen mit den digitalen Werkzeugen (Markieren, Regler, Diagramm, Plakat)..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEITE 6: ERGEBNISSE ==================== -->
+    <section class="page-section" id="page-ergebnisse">
+      <div class="section-header">
+        <h2>6) Ergebnisse &amp; Ergebnisblatt</h2>
+        <span class="section-time-badge">Übersicht ohne Bewertung</span>
+      </div>
+
+      <div class="card-box no-print">
+        <div class="form-grid-2" style="margin-bottom: 0.95rem;">
+          <div>
+            <label class="field-label" for="res-name">Name</label>
+            <input type="text" id="res-name" placeholder="Vor- und Nachname" oninput="syncStudentMeta('name', this.value)" />
+          </div>
+          <div>
+            <label class="field-label" for="res-klasse">Klasse</label>
+            <input type="text" id="res-klasse" placeholder="Klasse" oninput="syncStudentMeta('klasse', this.value)" />
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <button type="button" class="btn btn-primary" onclick="generateResultsSheet()">📄 Ergebnisblatt erstellen</button>
+          <button type="button" class="btn btn-teal" onclick="copyResultsText()">📋 Lösungen kopieren</button>
+          <button type="button" class="btn btn-secondary" onclick="printResultsSheet()">🖨️ Ergebnisblatt drucken</button>
+        </div>
+        <p id="copy-feedback" style="font-weight: 700; color: var(--accent-teal); margin: 0.55rem 0 0 0; display: none;">
+          Der gesamte Text wurde kopiert und unten im Textfeld markiert.
+        </p>
+      </div>
+
+      <div id="results-sheet-output">
+        <p style="color: var(--text-muted);">Klicke auf <strong>„Ergebnisblatt erstellen“</strong>, um alle deine Eingaben, Grafiken und Checklisten übersichtlich darzustellen.</p>
+      </div>
+
+      <div class="card-box no-print" style="margin-top: 1rem;">
+        <label class="field-label" for="results-text-fallback">Textausgabe (markiertes Textfeld zum Kopieren als Fallback):</label>
+        <textarea id="results-text-fallback" readonly style="min-height: 155px; font-family: monospace; font-size: 0.85rem;"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== SEITE 7: QUELLEN ==================== -->
+    <section class="page-section" id="page-quellen">
+      <div class="section-header">
+        <h2>7) Quellen</h2>
+        <span class="section-time-badge">APA 7th Edition</span>
+      </div>
+
+      <div class="card-box">
+        <ul style="line-height: 1.85; margin: 0; padding-left: 1.25rem;">
+          <li style="margin-bottom: 0.85rem;">
+            Hagg, W. (2020). <em>Gletscherkunde und Glazialgeomorphologie</em> (Kap. 8.4–8.5, S. 122–127). Springer Spektrum. <a href="https://doi.org/10.1007/978-3-662-61994-0" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-3-662-61994-0</a> (Grundlage für Texte 2–5)
+          </li>
+          <li style="margin-bottom: 0.85rem;">
+            Schönlaub, H. P. (2019). <em>Die Entstehung der Alpen: Werden und Vergehen eines Gebirges</em> (Alpine Raumordnung Nr. 42, S. 6, 9, 12–13, 50–55, 57, 59, 63–64). Österreichischer Alpenverein. (Grundlage für Text 1)
+          </li>
+        </ul>
+        <p style="margin: 1rem 0 0 0; padding: 0.8rem 1rem; background: var(--bg-subtle); border-left: 4px solid var(--accent-blue); font-weight: 600;">
+          Hinweis: Alle Lesetexte sind vereinfachte Paraphrasen dieser Quellen. Sie wurden von KI didaktisch aufbereitet.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SEITE 8: LÖSUNGEN ==================== -->
+    <section class="page-section" id="page-loesungen">
+      <div class="section-header">
+        <h2>8) Lösungen &amp; Erwartungshorizonte</h2>
+        <button type="button" class="btn btn-secondary" id="btn-lock-solutions" style="display: none;" onclick="lockSolutions()">Lösungen wieder sperren 🔒</button>
+      </div>
+
+      <!-- Passwort-Sperre -->
+      <div class="card-box" id="solutions-gate">
+        <h3>🔑 Geschützter Bereich</h3>
+        <p style="font-weight: 700; color: var(--accent-plum);">
+          Melde dich, wenn du fertig bist, um das Passwort zu erfahren.
+        </p>
+        <div style="max-width: 340px; display: flex; gap: 0.5rem;">
+          <input type="password" id="solutions-pw-input" placeholder="Passwort eingeben" onkeydown="if(event.key==='Enter') unlockSolutions()" />
+          <button type="button" class="btn btn-primary" onclick="unlockSolutions()">Entsperren</button>
+        </div>
+        <p id="solutions-pw-error" style="color: #b91c1c; font-weight: 700; margin: 0.55rem 0 0 0; display: none;">
+          Falsches Passwort. Bitte erneut versuchen.
+        </p>
+      </div>
+
+      <!-- Freigeschaltete Lösungen -->
+      <div class="solution-grid" id="solutions-content" style="display: none;">
+        <!-- Baukasten B1-B4 -->
+        <div class="card-box">
+          <span class="sol-badge">Modell · Baukasten zu Text 1</span>
+          <h3>Lösungen B1–B4</h3>
+          <ul>
+            <li><strong>B1 (Platten):</strong> Nordseite = <strong>Europäische Platte</strong>; Südseite = <strong>Adriatische Mikroplatte</strong>.</li>
+            <li><strong>B2 (Reihenfolge 1–5):</strong>
+              <ol>
+                <li>Pangäa zerbricht und der Ozean öffnet sich</li>
+                <li>Platten wandern aufeinander zu, Ozeanboden taucht ab</li>
+                <li>Ozean verschwunden, Kontinentränder stoßen zusammen</li>
+                <li>Gesteine zusammengeschoben, gefaltet, zu Decken gestapelt</li>
+                <li>Gebirge wird gehoben und abgetragen</li>
+              </ol>
+            </li>
+            <li><strong>B3 (Erwartungshorizont Querschnitt):</strong> Durch die seitliche Einengung (aufeinander zubewegende Platten) werden die waagerecht abgelagerten Gesteinsschichten stark zusammengepresst, wellenförmig verbogen (gefaltet), gestaucht und in die Höhe gepresst.</li>
+            <li><strong>B4 (Gebirgstyp):</strong> <strong>Faltengebirge</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Modell 1 Beobachtung -->
+        <div class="card-box">
+          <span class="sol-badge">Modell 1 · Wie viel Eis bleibt?</span>
+          <h3>Erwartungshorizont zur Beobachtung</h3>
+          <p style="margin: 0;">
+            Je höher die Erwärmung bis 2100 eingestellt wird (von +1,5 °C bis +4,8 °C), desto weiter zieht sich die Gletscherzunge im Vergleich zur gestrichelten 1850-Linie zurück. Bei +1,5 °C bleibt noch ein deutlich erkennbarer Teil des Gletschers im oberen Talbereich erhalten (ca. 65 % Flächenverlust gegenüber heute), während bei +4,8 °C fast das gesamte Eis verschwindet (ca. 90 % Flächenverlust) und nur noch kleine Reste der heute größten Gletscher in den höchsten Gipfellagen übrig bleiben.
+          </p>
+        </div>
+
+        <!-- Modell 2 Abflusskurve -->
+        <div class="card-box">
+          <span class="sol-badge">Modell 2 · Abflusskurve</span>
+          <h3>Erwartungshorizont &amp; schematisches Phasendiagramm (a–e)</h3>
+          <p style="margin-top: 0;">
+            Klicke auf einen Punkt (<strong>a–e</strong>) im Diagramm, um die jeweilige Phase anzuzeigen:
+          </p>
+          <div class="svg-stage">
+            <svg id="svg-sol-m2" viewBox="0 0 660 275" role="img" aria-label="Schematisches Phasendiagramm a bis e ohne Jahreszahlen">
+              <rect x="0" y="0" width="660" height="275" fill="#ffffff" />
+              <line x1="80" y1="25" x2="80" y2="225" stroke="#0f172a" stroke-width="2" />
+              <line x1="80" y1="225" x2="620" y2="225" stroke="#0f172a" stroke-width="2" />
+              <text x="24" y="125" transform="rotate(-90 24 125)" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Abfluss (Schmelzwasser)</text>
+              <line x1="80" y1="130" x2="620" y2="130" stroke="#b45309" stroke-width="2.5" stroke-dasharray="8,6" />
+              <text x="612" y="122" text-anchor="end" font-size="12" font-weight="800" fill="#b45309">Ausgangsniveau (100)</text>
+
+              <!-- Schematische Kurve a -> b (Peak) -> c (über 100) -> d (unter 100) -> e (neues Gleichgewicht unter 100) -->
+              <path d="M 138 130 Q 192 60 245 55 Q 300 65 352 95 Q 408 145 459 175 Q 514 185 566 185" fill="none" stroke="#007a78" stroke-width="4.5" />
+
+              <!-- Anklickbare Phasenpunkte -->
+              <g class="sol-phase-pt" style="cursor: pointer;" onclick="showSolPhaseInfo('a')">
+                <circle cx="138" cy="130" r="13" fill="#005ab5" stroke="#fff" stroke-width="2.5" />
+                <text x="138" y="250" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">a</text>
+              </g>
+              <g class="sol-phase-pt" style="cursor: pointer;" onclick="showSolPhaseInfo('b')">
+                <circle cx="245" cy="55" r="13" fill="#005ab5" stroke="#fff" stroke-width="2.5" />
+                <text x="245" y="250" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">b</text>
+              </g>
+              <g class="sol-phase-pt" style="cursor: pointer;" onclick="showSolPhaseInfo('c')">
+                <circle cx="352" cy="95" r="13" fill="#005ab5" stroke="#fff" stroke-width="2.5" />
+                <text x="352" y="250" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">c</text>
+              </g>
+              <g class="sol-phase-pt" style="cursor: pointer;" onclick="showSolPhaseInfo('d')">
+                <circle cx="459" cy="175" r="13" fill="#005ab5" stroke="#fff" stroke-width="2.5" />
+                <text x="459" y="250" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">d</text>
+              </g>
+              <g class="sol-phase-pt" style="cursor: pointer;" onclick="showSolPhaseInfo('e')">
+                <circle cx="566" cy="185" r="13" fill="#005ab5" stroke="#fff" stroke-width="2.5" />
+                <text x="566" y="250" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">e</text>
+              </g>
+            </svg>
+          </div>
+          <div id="sol-phase-detail" style="padding: 0.65rem 0.85rem; background: var(--accent-blue-light); border-left: 4px solid var(--accent-blue); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-weight: 600; margin-bottom: 0.75rem;">
+            Klicke oben auf einen Punkt (a, b, c, d oder e), um die Detailerklärung zu sehen.
+          </div>
+          <p style="margin: 0;">
+            <strong>Erwartete Kurvenbeschreibung &amp; Begründung (Text 4):</strong> Ausgehend vom stabilen Gleichgewicht (a) steigt der Abfluss durch die Erwärmung und den Abbau der Eisreserven zunächst stark an (b). Weil die Gletscherfläche danach immer kleiner wird, sinkt der Abfluss wieder – erst bleibt er noch über dem Ausgangsniveau (c), fällt dann darunter (d) und erreicht schließlich ein niedrigeres neues Gleichgewicht (e).
+          </p>
+        </div>
+
+        <!-- Aufgaben A1-A6 -->
+        <div class="card-box">
+          <span class="sol-badge">Aufgaben A1–A6</span>
+          <h3>Lösungen &amp; Erwartungshorizonte</h3>
+          <ul>
+            <li><strong>A1:</strong> <strong>beschleunigt</strong> (von durchschnittlich 0,34 %/Jahr seit 1850 über 0,6 %/Jahr von 1973–2000 auf 1,2 %/Jahr im ersten Jahrzehnt des 21. Jahrhunderts).</li>
+            <li><strong>A2:</strong>
+              Phase a = <em>Gleichgewichtszustand (Ausgangsniveau)</em>;
+              Phase b = <em>Abfluss steigt</em>;
+              Phase c = <em>Abfluss sinkt, liegt aber noch über dem Ausgangsniveau</em>;
+              Phase d = <em>Abfluss sinkt unter das Ausgangsniveau</em>;
+              Phase e = <em>neues Gleichgewicht</em>.<br />
+              Höchstwert in den Alpen: <strong>bereits überschritten</strong>.
+            </li>
+            <li><strong>A3:</strong>
+              Jahresabfluss Mai/Juni steigt → <strong>zuerst</strong>;<br />
+              sommerliche Niedrigwasser häufen sich → <strong>später</strong>;<br />
+              nur noch Niederschläge bestimmen die Wassermenge → <strong>später</strong>.
+            </li>
+            <li><strong>A4 (Erwartungshorizont):</strong> Die verlässliche Mindestwassermenge ist für <strong>Wasserkraft, Schifffahrt und Industrie</strong> (sowie Bewässerungslandwirtschaft in sommertrockenen Gebieten) entscheidend. Durch den Gletscherschwund fällt der saisonale und mehrjährige Wasserspeicher weg: Nach einer früheren Schneeschmelze im Frühjahr entstehen im Sommer häufiger Niedrigwasserperioden, sodass in heißen Trockenphasen Wasser für Energiegewinnung, Schifffahrt und Industrie fehlt.</li>
+            <li><strong>Zusatz A5 (Erwartungshorizont):</strong> Die Gletscherfläche in den Alpen schrumpft bis 2100 voraussichtlich um <strong>65 bis 90 %</strong> (bei einer Erwärmung von 1,5 °C bis 4,8 °C). Zwei Gründe für Unsicherheiten: (1) die ungewisse künftige Klimaentwicklung bzw. Treibhausgasemissionen (Klimaszenarien) und (2) die schwierige Simulation der Eisbewegung (Eisdynamik) sowie die exakte Verteilung der Eisdicke und schwer vorhersagbare Effekte wie eine zunehmende Schuttbedeckung.</li>
+            <li><strong>Zusatz A6 (Erwartungshorizont):</strong> Die Aussage verwechselt eine kurzfristige Klimaschwankung mit dem langfristigen Trend. In den 1960er- und 1970er-Jahren kam es durch starke Luftverschmutzung (menschliche Emissionen) zur sogenannten „globalen Verdunkelung“ (<em>global dimming</em>), weil Partikel Sonnenstrahlung reflektierten und eine vorübergehende Abkühlung bewirkten. Zudem reagieren Gletscher zeitlich verzögert (träge). Seitdem hat sich der Gletscherschwund in den Alpen stark beschleunigt (0,6 % und danach 1,2 % Flächenverlust pro Jahr).</li>
+          </ul>
+        </div>
+
+        <!-- Plakat Bewertungsraster -->
+        <div class="card-box">
+          <span class="sol-badge">Plakat (6. Klasse)</span>
+          <h3>Bewertungsraster für das Erklärplakat</h3>
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Kriterium</th>
+                <th>Erwartungshorizont</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Zielgruppenorientierung (6. Klasse)</th>
+                <td>Überschrift, Unterzeile und die drei Kernaussagen sind sprachlich klar, anschaulich und ohne unnötig komplizierte Fachsprache formuliert.</td>
+              </tr>
+              <tr>
+                <th>Fachliche Richtigkeit &amp; Zahlenbezug</th>
+                <td>Alle Aussagen stützen sich korrekt auf die Lesetexte (Schönlaub, 2019; Hagg, 2020) und nutzen konkrete Zahlen als Belege.</td>
+              </tr>
+              <tr>
+                <th>Visuelle Gestaltung &amp; Quelle</th>
+                <td>Passendes Layout, Motiv (Gletscher, Schichten oder Abflusskurve), Sticker und korrekter APA-7-Kurznachweis sind ausgewählt.</td>
+              </tr>
+              <tr>
+                <th>Aktivierende Leitfrage</th>
+                <td>Die Frage an die Lesenden knüpft an das Thema an und regt zum Nachdenken an.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Reflexion -->
+        <div class="card-box">
+          <span class="sol-badge">Reflexion</span>
+          <h3>Hinweise zur Auswertung der Reflexion</h3>
+          <p style="margin: 0;">
+            In der Reflexion gibt es keine „richtigen“ oder „falschen“ Antworten. Die beiden Checklisten dienen der eigenen Lernstandseinschätzung (KMK-Kompetenzbereich 6: <em>Analysieren und Reflektieren</em>). Die offenen Felder helfen dabei, gezielt Verständnislücken nachzuarbeiten und die Vor- und Nachteile digitaler Werkzeuge (Markieren, interaktive Regler, Diagrammzeichnung, digitales Plakat) im Vergleich zur Papierklausur zu besprechen.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BESTÄTIGUNGS-MODAL FÜR "FERTIG" -->
+  <div class="modal-backdrop" id="finish-modal" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+    <div class="modal-card">
+      <h3 id="finish-modal-title">Probeklausur jetzt beenden?</h3>
+      <p>
+        Möchtest du die Bearbeitungszeit wirklich beenden? Danach werden alle Eingaben auf den Seiten <strong>Lesen, Modell, Aufgaben und Plakat</strong> gesperrt und die Seite <strong>Reflexion</strong> wird freigeschaltet. Dieser Schritt kann nicht rückgängig gemacht werden.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeFinishModal()">Abbrechen</button>
+        <button type="button" class="btn btn-finish" onclick="confirmFinishExam()">Ja, jetzt beenden</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== ZUSTAND & KONSTANTEN ==================== */
+    const LS_START_KEY = "alpen_probeklausur_start_ts";
+    const LS_DONE_KEY = "alpen_probeklausur_finished";
+    const EXAM_DURATION_MS = 60 * 60 * 1000;      // 60 Minuten
+    const RESET_AFTER_MS = 6 * 60 * 60 * 1000;    // 6 Stunden
+
+    let examTimerInterval = null;
+    let isExamFinished = false;
+    let isExamLocked = false;
+    let currentZoom = 1;
+    let activeHlTool = "zahlen";
+    let activeReadingTab = 1;
+
+    // Modell-Zustände
+    let b3Compression = 0;
+    let m1Stage = "1850";
+    let m1Temp = 2.5;
+    const m2Values = { a: 100, b: 100, c: 100, d: 100, e: 100 };
+    let draggingPhase = null;
+
+    // Plakat-Zustände
+    let posterMotif = "gletscher";
+    let posterSymbol = "🏔️";
+    let posterLayout = "classic";
+
+    // B2 Schritte (werden beim Laden gemischt)
+    const b2InitialSteps = [
+      { id: "s1", text: "Pangäa zerbricht und der Ozean öffnet sich" },
+      { id: "s2", text: "Platten wandern aufeinander zu, Ozeanboden taucht ab" },
+      { id: "s3", text: "Ozean verschwunden, Kontinentränder stoßen zusammen" },
+      { id: "s4", text: "Gesteine zusammengeschoben, gefaltet, zu Decken gestapelt" },
+      { id: "s5", text: "Gebirge wird gehoben und abgetragen" }
+    ];
+    let b2CurrentOrder = [];
+
+    /* ==================== INITIALISIERUNG ==================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initB2Order();
+      updateB3Svg(0);
+      setM1Stage("1850");
+      initM2Chart();
+      updatePosterPreview();
+      initHighlighterListeners();
+      checkTimerStateOnLoad();
+    });
+
+    /* ==================== ZOOM / INKLUSION ==================== */
+    function changeZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.85, +(currentZoom + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", currentZoom);
+    }
+    function resetZoom() {
+      currentZoom = 1;
+      document.documentElement.style.setProperty("--font-scale", 1);
+    }
+
+    /* ==================== NAME & KLASSE SYNCHRONISIEREN ==================== */
+    function syncStudentMeta(field, value) {
+      if (field === "name") {
+        const h = document.getElementById("header-name");
+        const r = document.getElementById("res-name");
+        if (h.value !== value) h.value = value;
+        if (r.value !== value) r.value = value;
+      } else if (field === "klasse") {
+        const h = document.getElementById("header-klasse");
+        const r = document.getElementById("res-klasse");
+        if (h.value !== value) h.value = value;
+        if (r.value !== value) r.value = value;
+      }
+    }
+
+    /* ==================== TIMER & SPERR-LOGIK (localStorage 6h) ==================== */
+    function checkTimerStateOnLoad() {
+      let startTs = null;
+      let doneFlag = false;
+      try {
+        const rawStart = localStorage.getItem(LS_START_KEY);
+        const rawDone = localStorage.getItem(LS_DONE_KEY);
+        if (rawStart) {
+          const parsed = parseInt(rawStart, 10);
+          if (!isNaN(parsed)) {
+            if (Date.now() - parsed >= RESET_AFTER_MS) {
+              localStorage.removeItem(LS_START_KEY);
+              localStorage.removeItem(LS_DONE_KEY);
+            } else {
+              startTs = parsed;
+              doneFlag = rawDone === "true";
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (startTs) {
+        document.getElementById("btn-start-timer").disabled = true;
+        document.getElementById("btn-start-timer").textContent = "Timer läuft";
+        const endTs = startTs + EXAM_DURATION_MS;
+        const remaining = endTs - Date.now();
+
+        if (doneFlag || remaining <= 0) {
+          finalizeAndLockExam(remaining <= 0 ? "Zeit abgelaufen (60:00 Min.)." : "Vorzeitig mit „Fertig“ beendet.");
+        } else {
+          startCountdownLoop(endTs);
+        }
+      }
+    }
+
+    function startExamTimer() {
+      let startTs = Date.now();
+      try {
+        const existing = localStorage.getItem(LS_START_KEY);
+        if (existing && Date.now() - parseInt(existing, 10) < RESET_AFTER_MS) {
+          startTs = parseInt(existing, 10);
+        } else {
+          localStorage.setItem(LS_START_KEY, String(startTs));
+          localStorage.removeItem(LS_DONE_KEY);
+        }
+      } catch (e) {}
+
+      document.getElementById("btn-start-timer").disabled = true;
+      document.getElementById("btn-start-timer").textContent = "Timer läuft";
+      startCountdownLoop(startTs + EXAM_DURATION_MS);
+    }
+
+    function startCountdownLoop(endTs) {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      const timerBar = document.getElementById("timer-bar");
+      timerBar.classList.add("running");
+
+      const tick = () => {
+        const now = Date.now();
+        const diff = endTs - now;
+        if (diff <= 0) {
+          clearInterval(examTimerInterval);
+          finalizeAndLockExam("Zeit abgelaufen! Eingaben wurden gesperrt.");
+          return;
+        }
+        const totalSec = Math.ceil(diff / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        document.getElementById("timer-clock").textContent =
+          String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+        document.getElementById("timer-status-text").textContent =
+          "Bearbeitungszeit läuft (nicht anhaltbar). Klicke auf „Fertig“, wenn du früher abgeben möchtest.";
+      };
+
+      tick();
+      examTimerInterval = setInterval(tick, 1000);
+    }
+
+    function openFinishModal() {
+      if (isExamFinished) return;
+      document.getElementById("finish-modal").classList.add("open");
+    }
+
+    function closeFinishModal() {
+      document.getElementById("finish-modal").classList.remove("open");
+    }
+
+    function confirmFinishExam() {
+      closeFinishModal();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      try {
+        if (!localStorage.getItem(LS_START_KEY)) {
+          localStorage.setItem(LS_START_KEY, String(Date.now()));
+        }
+        localStorage.setItem(LS_DONE_KEY, "true");
+      } catch (e) {}
+      finalizeAndLockExam("Probeklausur beendet. Reflexion und Ergebnisblatt sind freigeschaltet.");
+      switchPage("reflexion");
+    }
+
+    function finalizeAndLockExam(reasonText) {
+      isExamFinished = true;
+      isExamLocked = true;
+      try {
+        localStorage.setItem(LS_DONE_KEY, "true");
+      } catch (e) {}
+
+      document.body.classList.add("exam-locked");
+      const timerBar = document.getElementById("timer-bar");
+      timerBar.classList.remove("running");
+      timerBar.classList.add("locked");
+      document.getElementById("timer-clock").textContent = "00:00";
+      document.getElementById("timer-status-text").textContent = reasonText;
+
+      document.getElementById("btn-start-timer").disabled = true;
+      document.getElementById("btn-finish-exam").disabled = true;
+
+      document.querySelectorAll(".lockable-input").forEach((el) => {
+        el.disabled = true;
+      });
+      document.querySelectorAll(".hl-tool-btn, #btn-clear-hl").forEach((btn) => {
+        btn.disabled = true;
+      });
+
+      const reflTab = document.getElementById("nav-tab-reflexion");
+      reflTab.classList.remove("tab-locked-hint");
+      reflTab.textContent = "5) Reflexion";
+      document.getElementById("reflexion-locked-notice").style.display = "none";
+      document.getElementById("reflexion-unlocked-content").style.display = "block";
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    function switchPage(pageId) {
+      document.querySelectorAll(".page-section").forEach((sec) => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach((tab) => tab.classList.remove("active"));
+
+      const targetSec = document.getElementById("page-" + pageId);
+      const targetTab = document.querySelector(`.nav-tab[data-page="${pageId}"]`);
+      if (targetSec) targetSec.classList.add("active");
+      if (targetTab) targetTab.classList.add("active");
+
+      if (pageId === "ergebnisse") {
+        generateResultsSheet();
+      }
+    }
+
+    /* ==================== SEITE 1: LESEN & MARKIEREN ==================== */
+    function switchReadingTab(num) {
+      activeReadingTab = num;
+      document.querySelectorAll(".sub-tab").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.text) === num);
+      });
+      document.querySelectorAll(".reading-panel").forEach((panel) => {
+        panel.classList.remove("active");
+      });
+      document.getElementById("reading-panel-" + num).classList.add("active");
+    }
+
+    function setHlTool(tool) {
+      if (isExamLocked) return;
+      activeHlTool = tool;
+      document.querySelectorAll(".hl-tool-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tool === tool);
+      });
+    }
+
+    function initHighlighterListeners() {
+      for (let i = 1; i <= 5; i++) {
+        const article = document.getElementById("article-" + i);
+        article.addEventListener("click", (e) => {
+          if (isExamLocked) return;
+          if (activeHlTool === "eraser" && e.target.tagName === "MARK") {
+            unwrapMark(e.target);
+          }
+        });
+
+        const handleSelection = () => {
+          if (isExamLocked || activeHlTool === "off") return;
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+
+          const range = sel.getRangeAt(0);
+          if (!article.contains(range.commonAncestorContainer)) return;
+          if (sel.toString().trim().length === 0) return;
+
+          if (activeHlTool === "eraser") {
+            eraseMarksInRange(article, range);
+          } else {
+            applyHighlightToRange(article, range, "hl-" + activeHlTool);
+          }
+          sel.removeAllRanges();
+        };
+
+        article.addEventListener("mouseup", handleSelection);
+        article.addEventListener("touchend", () => {
+          setTimeout(handleSelection, 60);
+        });
+      }
+    }
+
+    function unwrapMark(markEl) {
+      const parent = markEl.parentNode;
+      while (markEl.firstChild) {
+        parent.insertBefore(markEl.firstChild, markEl);
+      }
+      parent.removeChild(markEl);
+      parent.normalize();
+    }
+
+    function eraseMarksInRange(container, range) {
+      const marks = Array.from(container.querySelectorAll("mark"));
+      marks.forEach((m) => {
+        if (range.intersectsNode(m)) {
+          unwrapMark(m);
+        }
+      });
+    }
+
+    function applyHighlightToRange(container, range, className) {
+      const paragraphs = Array.from(container.querySelectorAll("p"));
+      paragraphs.forEach((p) => {
+        if (!range.intersectsNode(p)) return;
+        const subRange = document.createRange();
+        subRange.selectNodeContents(p);
+
+        if (range.compareBoundaryPoints(Range.START_TO_START, subRange) > 0) {
+          subRange.setStart(range.startContainer, range.startOffset);
+        }
+        if (range.compareBoundaryPoints(Range.END_TO_END, subRange) < 0) {
+          subRange.setEnd(range.endContainer, range.endOffset);
+        }
+
+        if (subRange.toString().trim().length === 0) return;
+
+        eraseMarksInRange(p, subRange);
+
+        try {
+          const mark = document.createElement("mark");
+          mark.className = className;
+          const extracted = subRange.extractContents();
+          mark.appendChild(extracted);
+          subRange.insertNode(mark);
+          p.normalize();
+        } catch (err) {}
+      });
+    }
+
+    function clearCurrentTextHighlights() {
+      if (isExamLocked) return;
+      const article = document.getElementById("article-" + activeReadingTab);
+      Array.from(article.querySelectorAll("mark")).forEach((m) => unwrapMark(m));
+    }
+
+    /* ==================== SEITE 2: MODELL B2 (REIHENFOLGE) ==================== */
+    function initB2Order() {
+      b2CurrentOrder = [...b2InitialSteps];
+      for (let i = b2CurrentOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [b2CurrentOrder[i], b2CurrentOrder[j]] = [b2CurrentOrder[j], b2CurrentOrder[i]];
+      }
+      if (b2CurrentOrder.map((x) => x.id).join(",") === "s1,s2,s3,s4,s5") {
+        [b2CurrentOrder[0], b2CurrentOrder[2]] = [b2CurrentOrder[2], b2CurrentOrder[0]];
+      }
+      renderB2OrderList();
+    }
+
+    function renderB2OrderList() {
+      const list = document.getElementById("b2-order-list");
+      list.innerHTML = "";
+      b2CurrentOrder.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const sel = document.createElement("select");
+        sel.className = "lockable-input";
+        sel.disabled = isExamLocked;
+        sel.setAttribute("aria-label", "Position für Schritt: " + item.text);
+        for (let pos = 1; pos <= 5; pos++) {
+          const opt = document.createElement("option");
+          opt.value = pos;
+          opt.textContent = pos + ".";
+          if (pos === idx + 1) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        sel.addEventListener("change", () => {
+          const newIdx = Number(sel.value) - 1;
+          const moved = b2CurrentOrder.splice(idx, 1)[0];
+          b2CurrentOrder.splice(newIdx, 0, moved);
+          renderB2OrderList();
+        });
+
+        const txt = document.createElement("span");
+        txt.className = "order-item-text";
+        txt.textContent = item.text;
+
+        const arrows = document.createElement("div");
+        arrows.className = "order-arrows";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "arrow-btn lockable-input";
+        upBtn.textContent = "▲";
+        upBtn.title = "Nach oben";
+        upBtn.disabled = isExamLocked || idx === 0;
+        upBtn.onclick = () => {
+          [b2CurrentOrder[idx - 1], b2CurrentOrder[idx]] = [b2CurrentOrder[idx], b2CurrentOrder[idx - 1]];
+          renderB2OrderList();
+        };
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "arrow-btn lockable-input";
+        downBtn.textContent = "▼";
+        downBtn.title = "Nach unten";
+        downBtn.disabled = isExamLocked || idx === b2CurrentOrder.length - 1;
+        downBtn.onclick = () => {
+          [b2CurrentOrder[idx + 1], b2CurrentOrder[idx]] = [b2CurrentOrder[idx], b2CurrentOrder[idx + 1]];
+          renderB2OrderList();
+        };
+
+        arrows.appendChild(upBtn);
+        arrows.appendChild(downBtn);
+
+        row.appendChild(sel);
+        row.appendChild(txt);
+        row.appendChild(arrows);
+        list.appendChild(row);
+      });
+    }
+
+    /* ==================== SEITE 2: MODELL B3 (QUERSCHNITT & FALTUNG) ==================== */
+    function updateB3Svg(val) {
+      b3Compression = Number(val);
+      document.getElementById("b3-val-badge").textContent = b3Compression + " %";
+
+      const ratio = b3Compression / 50; // 0 bis 1
+      const shiftX = ratio * 103;       // Gesamt 206px von 412px = 50 %
+      const leftEdge = 124 + shiftX;
+      const rightEdge = 536 - shiftX;
+      const width = rightEdge - leftEdge;
+
+      document.getElementById("b3-plate-north").setAttribute("transform", `translate(${shiftX}, 0)`);
+      document.getElementById("b3-plate-south").setAttribute("transform", `translate(${-shiftX}, 0)`);
+
+      const layerStyles = [
+        { fill: "#fef08a", pat: "url(#pat-kalk)", stroke: "#854d0e" },
+        { fill: "#bae6fd", pat: "url(#pat-sand)", stroke: "#0369a1" },
+        { fill: "#e9d5ff", pat: "url(#pat-ton)", stroke: "#6b21a8" },
+        { fill: "#99f6e4", pat: "url(#pat-kristallin)", stroke: "#115e59" }
+      ];
+
+      const group = document.getElementById("b3-layers-group");
+      group.innerHTML = "";
+
+      const baseThickness = 27 + ratio * 11;
+      const amplitude = ratio * 25;
+      const waves = 2.5;
+      const steps = 54;
+
+      for (let i = 0; i < 4; i++) {
+        const yTopBase = 92 + i * baseThickness - ratio * 30;
+        const yBotBase = yTopBase + baseThickness;
+
+        let d = "";
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const x = leftEdge + t * width;
+          const foldOffset = Math.sin(t * Math.PI * 2 * waves) * amplitude;
+          const y = yTopBase + foldOffset;
+          d += (s === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(1);
+        }
+        for (let s = steps; s >= 0; s--) {
+          const t = s / steps;
+          const x = leftEdge + t * width;
+          const foldOffset = Math.sin(t * Math.PI * 2 * waves) * amplitude;
+          const y = yBotBase + foldOffset;
+          d += " L " + x.toFixed(1) + " " + y.toFixed(1);
+        }
+        d += " Z";
+
+        const pathFill = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        pathFill.setAttribute("d", d);
+        pathFill.setAttribute("fill", layerStyles[i].fill);
+        pathFill.setAttribute("stroke", layerStyles[i].stroke);
+        pathFill.setAttribute("stroke-width", "2.2");
+        group.appendChild(pathFill);
+
+        const pathPat = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        pathPat.setAttribute("d", d);
+        pathPat.setAttribute("fill", layerStyles[i].pat);
+        group.appendChild(pathPat);
+      }
+    }
+
+    /* ==================== SEITE 2: MODELL 1 (GLETSCHERZUNGE) ==================== */
+    function setM1Stage(stage) {
+      m1Stage = stage;
+      document.querySelectorAll("#page-modell .stage-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("m1-btn-" + stage).classList.add("active");
+
+      const slider = document.getElementById("m1-temp-slider");
+      if (stage === "2100" && !isExamLocked) {
+        slider.disabled = false;
+      } else {
+        slider.disabled = true;
+      }
+      renderM1Glacier();
+    }
+
+    function updateM1Temp(val) {
+      m1Temp = parseFloat(val);
+      document.getElementById("m1-temp-badge").textContent = "+" + m1Temp.toFixed(1).replace(".", ",") + " °C";
+      renderM1Glacier();
+    }
+
+    function renderM1Glacier() {
+      const body = document.getElementById("m1-glacier-body");
+      const flow = document.getElementById("m1-flow-lines");
+      const river = document.getElementById("m1-river");
+      const label = document.getElementById("m1-stage-label");
+
+      let tongueY = 222;
+      let halfWidthBottom = 138;
+      let halfWidthTop = 105;
+
+      if (m1Stage === "1850") {
+        tongueY = 222;
+        halfWidthBottom = 138;
+        halfWidthTop = 105;
+        label.textContent = "Zeitstufe: 1850 (Hochstand Kleine Eiszeit)";
+      } else if (m1Stage === "heute") {
+        tongueY = 156;
+        halfWidthBottom = 78;
+        halfWidthTop = 84;
+        label.textContent = "Zeitstufe: Heute (ca. 50–60 % weniger Fläche als 1850)";
+      } else if (m1Stage === "2100") {
+        const norm = (m1Temp - 1.5) / (4.8 - 1.5);
+        tongueY = 132 - norm * 34;
+        halfWidthBottom = 56 - norm * 32;
+        halfWidthTop = 70 - norm * 35;
+        label.textContent = `Zeitstufe: Ende des Jahrhunderts (+${m1Temp.toFixed(1).replace(".", ",")} °C)`;
+      }
+
+      const xTopL = 330 - halfWidthTop;
+      const xTopR = 330 + halfWidthTop;
+      const xBotL = 330 - halfWidthBottom;
+      const xBotR = 330 + halfWidthBottom;
+
+      body.setAttribute(
+        "d",
+        `M ${xTopL},88 Q 330,78 ${xTopR},88 L ${xBotR},${tongueY} Q 330,${tongueY + 16} ${xBotL},${tongueY} Z`
+      );
+      flow.setAttribute(
+        "d",
+        `M ${330 - halfWidthTop * 0.45},96 L ${330 - halfWidthBottom * 0.45},${tongueY - 6} ` +
+        `M 330,90 L 330,${tongueY - 4} ` +
+        `M ${330 + halfWidthTop * 0.45},96 L ${330 + halfWidthBottom * 0.45},${tongueY - 6}`
+      );
+      river.setAttribute("d", `M 330 ${tongueY + 5} Q 318 ${(tongueY + 280) / 2} 336 280`);
+    }
+
+    /* ==================== SEITE 2: MODELL 2 (ABFLUSSKURVE) ==================== */
+    const m2Phases = ["a", "b", "c", "d", "e"];
+    const m2XCoords = { a: 138, b: 245, c: 352, d: 459, e: 566 };
+
+    function valToSvgY(val) {
+      return 140 - (val - 100) * 1.25;
+    }
+
+    function svgYToVal(y) {
+      const clampedY = Math.max(40, Math.min(240, y));
+      return Math.round(100 - (clampedY - 140) / 1.25);
+    }
+
+    function initM2Chart() {
+      const ptsGroup = document.getElementById("m2-points-group");
+      const nudgeBox = document.getElementById("m2-nudge-controls");
+      const svg = document.getElementById("svg-m2");
+
+      ptsGroup.innerHTML = "";
+      nudgeBox.innerHTML = "";
+
+      m2Phases.forEach((ph) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", "m2-handle-" + ph);
+        g.style.cursor = "ns-resize";
+
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", m2XCoords[ph]);
+        circle.setAttribute("cy", valToSvgY(m2Values[ph]));
+        circle.setAttribute("r", "13.5");
+        circle.setAttribute("fill", "#005ab5");
+        circle.setAttribute("stroke", "#ffffff");
+        circle.setAttribute("stroke-width", "3");
+
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("id", "m2-lbl-" + ph);
+        label.setAttribute("x", m2XCoords[ph]);
+        label.setAttribute("y", valToSvgY(m2Values[ph]) - 18);
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("font-size", "12.5");
+        label.setAttribute("font-weight", "800");
+        label.setAttribute("fill", "#005ab5");
+        label.textContent = `${ph}: ${m2Values[ph]}`;
+
+        g.appendChild(circle);
+        g.appendChild(label);
+        ptsGroup.appendChild(g);
+
+        g.addEventListener("pointerdown", (e) => {
+          if (isExamLocked) return;
+          draggingPhase = ph;
+          g.setPointerCapture(e.pointerId);
+        });
+
+        g.addEventListener("pointermove", (e) => {
+          if (draggingPhase !== ph || isExamLocked) return;
+          const pt = svg.createSVGPoint();
+          pt.x = e.clientX;
+          pt.y = e.clientY;
+          const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+          m2Values[ph] = svgYToVal(svgP.y);
+          updateM2Visuals();
+        });
+
+        g.addEventListener("pointerup", (e) => {
+          if (draggingPhase === ph) {
+            draggingPhase = null;
+            try { g.releasePointerCapture(e.pointerId); } catch (err) {}
+          }
+        });
+
+        const nb = document.createElement("div");
+        nb.className = "nudge-box";
+        nb.innerHTML = `<div>Punkt ${ph}: <span id="nudge-val-${ph}">${m2Values[ph]}</span></div>`;
+        const upB = document.createElement("button");
+        upB.type = "button";
+        upB.className = "lockable-input";
+        upB.textContent = "▲ +5";
+        upB.onclick = () => {
+          if (isExamLocked) return;
+          m2Values[ph] = Math.min(180, m2Values[ph] + 5);
+          updateM2Visuals();
+        };
+        const dnB = document.createElement("button");
+        dnB.type = "button";
+        dnB.className = "lockable-input";
+        dnB.textContent = "▼ −5";
+        dnB.onclick = () => {
+          if (isExamLocked) return;
+          m2Values[ph] = Math.max(20, m2Values[ph] - 5);
+          updateM2Visuals();
+        };
+        nb.appendChild(upB);
+        nb.appendChild(dnB);
+        nudgeBox.appendChild(nb);
+      });
+
+      updateM2Visuals();
+    }
+
+    function updateM2Visuals() {
+      const coords = m2Phases.map((ph) => {
+        const x = m2XCoords[ph];
+        const y = valToSvgY(m2Values[ph]);
+        const handle = document.getElementById("m2-handle-" + ph);
+        const circle = handle.querySelector("circle");
+        const lbl = document.getElementById("m2-lbl-" + ph);
+        circle.setAttribute("cy", y);
+        lbl.setAttribute("y", y - 18);
+        lbl.textContent = `${ph}: ${m2Values[ph]}`;
+        const nv = document.getElementById("nudge-val-" + ph);
+        if (nv) nv.textContent = m2Values[ph];
+        return `${x} ${y}`;
+      });
+      const lineStr = "M " + coords.join(" L ");
+      document.getElementById("m2-curve-path").setAttribute("d", lineStr);
+      document.getElementById("m2-area-path").setAttribute("d", `${lineStr} L 566 245 L 138 245 Z`);
+    }
+
+    /* ==================== SEITE 4: CANVA-STYLE PLAKAT-STUDIO ==================== */
+    const motifThemes = {
+      gletscher: {
+        primary: "#005ab5",
+        dark: "#003f82",
+        soft: "#f0f9ff",
+        cardBorder: "#bae6fd",
+        border: "#005ab5",
+        svg: `<svg viewBox="0 0 400 135" width="100%" height="122" aria-hidden="true">
+          <defs>
+            <linearGradient id="p-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#f0f9ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="135" fill="url(#p-sky)" rx="5"/>
+          <circle cx="348" cy="28" r="14" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+          <polygon points="0,135 85,22 175,135" fill="#64748b"/>
+          <polygon points="120,135 225,14 330,135" fill="#475569"/>
+          <polygon points="240,135 325,32 400,135" fill="#64748b"/>
+          <!-- Schneegipfel -->
+          <polygon points="225,14 198,46 216,42 226,52 238,41 251,46" fill="#ffffff"/>
+          <!-- Gletscherzunge -->
+          <path d="M 165,74 Q 225,62 282,76 L 304,108 Q 225,116 144,108 Z" fill="#ffffff" stroke="#005ab5" stroke-width="2.5"/>
+          <!-- Schmelzwasserbach -->
+          <path d="M 225,112 Q 218,124 228,135" stroke="#005ab5" stroke-width="4" fill="none"/>
+          <!-- 1850 Linie -->
+          <path d="M 130,122 Q 225,129 318,122" stroke="#882255" stroke-width="2.5" stroke-dasharray="7,4" fill="none"/>
+          <rect x="148" y="83" width="154" height="18" rx="9" fill="#e0f2fe" stroke="#005ab5" stroke-width="1"/>
+          <text x="225" y="95" text-anchor="middle" font-size="10.5" font-weight="800" fill="#003f82">Eisrand früher vs. heute</text>
+        </svg>`
+      },
+      schichten: {
+        primary: "#b45309",
+        dark: "#78350f",
+        soft: "#fffbeb",
+        cardBorder: "#fde68a",
+        border: "#b45309",
+        svg: `<svg viewBox="0 0 400 135" width="100%" height="122" aria-hidden="true">
+          <rect width="400" height="135" fill="#fffbeb" rx="5"/>
+          <!-- Kontinentalplatten links und rechts -->
+          <rect x="12" y="34" width="54" height="84" rx="5" fill="#005ab5"/>
+          <text x="39" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Nord</text>
+          <text x="39" y="90" text-anchor="middle" font-size="12" font-weight="900" fill="#bae6fd">➔</text>
+          <rect x="334" y="34" width="54" height="84" rx="5" fill="#882255"/>
+          <text x="361" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Süd</text>
+          <text x="361" y="90" text-anchor="middle" font-size="12" font-weight="900" fill="#fbcfe8">⬅</text>
+          <!-- Gefaltete Schichten -->
+          <path d="M 68,42 Q 134,16 200,42 Q 266,68 332,42 L 332,64 Q 266,90 200,64 Q 134,38 68,64 Z" fill="#fde047" stroke="#854d0e" stroke-width="1.8"/>
+          <path d="M 68,64 Q 134,38 200,64 Q 266,90 332,64 L 332,86 Q 266,112 200,86 Q 134,60 68,86 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.8"/>
+          <path d="M 68,86 Q 134,60 200,86 Q 266,112 332,86 L 332,108 Q 266,134 200,108 Q 134,82 68,108 Z" fill="#d8b4fe" stroke="#6b21a8" stroke-width="1.8"/>
+          <text x="200" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">Gesteinsschichten werden aufgefaltet</text>
+        </svg>`
+      },
+      abfluss: {
+        primary: "#007a78",
+        dark: "#004d4b",
+        soft: "#f0fdfa",
+        cardBorder: "#99f6e4",
+        border: "#007a78",
+        svg: `<svg viewBox="0 0 400 135" width="100%" height="122" aria-hidden="true">
+          <rect width="400" height="135" fill="#f0fdfa" rx="5"/>
+          <line x1="42" y1="18" x2="42" y2="112" stroke="#0f172a" stroke-width="2"/>
+          <line x1="42" y1="112" x2="375" y2="112" stroke="#0f172a" stroke-width="2"/>
+          <!-- Ausgangsniveau gestrichelt -->
+          <line x1="42" y1="68" x2="375" y2="68" stroke="#b45309" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="370" y="61" text-anchor="end" font-size="10" font-weight="800" fill="#b45309">früher (Ausgangsniveau)</text>
+          <!-- Schematische Kurve -->
+          <path d="M 58,68 Q 112,22 155,24 Q 212,28 262,74 Q 312,102 356,102" fill="none" stroke="#007a78" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="58" cy="68" r="5" fill="#005ab5"/>
+          <circle cx="155" cy="24" r="5" fill="#005ab5"/>
+          <circle cx="262" cy="74" r="5" fill="#005ab5"/>
+          <circle cx="356" cy="102" r="5" fill="#005ab5"/>
+          <text x="205" y="127" text-anchor="middle" font-size="10.5" font-weight="800" fill="#004d4b">Erst mehr Schmelzwasser, später weniger</text>
+        </svg>`
+      }
+    };
+
+    function setPosterLayout(layout) {
+      if (isExamLocked) return;
+      posterLayout = layout;
+      document.querySelectorAll(".layout-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.layout === layout);
+      });
+      updatePosterPreview();
+    }
+
+    function setPosterMotif(motif) {
+      if (isExamLocked) return;
+      posterMotif = motif;
+      document.querySelectorAll(".motif-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.motif === motif);
+      });
+      updatePosterPreview();
+    }
+
+    function setPosterSymbol(sym) {
+      if (isExamLocked) return;
+      posterSymbol = sym;
+      document.querySelectorAll(".symbol-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sym === sym);
+      });
+      updatePosterPreview();
+    }
+
+    function updatePosterPreview() {
+      const title = document.getElementById("poster-title-input").value;
+      const subtitle = document.getElementById("poster-subtitle-input").value;
+      const s1 = document.getElementById("poster-stmt-1").value;
+      const s2 = document.getElementById("poster-stmt-2").value;
+      const s3 = document.getElementById("poster-stmt-3").value;
+      const q = document.getElementById("poster-question-input").value;
+      const src = document.getElementById("poster-source-select").value;
+
+      document.getElementById("cnt-title").textContent = `${title.length} / 58`;
+      document.getElementById("cnt-subtitle").textContent = `${subtitle.length} / 65`;
+      document.getElementById("cnt-stmt-1").textContent = `${s1.length} / 110`;
+      document.getElementById("cnt-stmt-2").textContent = `${s2.length} / 110`;
+      document.getElementById("cnt-stmt-3").textContent = `${s3.length} / 110`;
+      document.getElementById("cnt-question").textContent = `${q.length} / 90`;
+
+      const theme = motifThemes[posterMotif];
+      const frame = document.getElementById("a4-poster-preview");
+      const banner = document.getElementById("preview-banner");
+      frame.style.borderColor = theme.border;
+      banner.style.background = `linear-gradient(135deg, ${theme.dark} 0%, ${theme.primary} 100%)`;
+
+      document.getElementById("preview-symbol-top").textContent = posterSymbol;
+      document.getElementById("preview-sticker").textContent = posterSymbol;
+      document.getElementById("preview-title").textContent = title.trim() || "Dein Plakat-Titel erscheint hier";
+      document.getElementById("preview-subtitle").textContent = subtitle.trim() || "Wusstest du schon? Spannende Fakten aus den Alpen";
+      document.getElementById("preview-graphic-container").innerHTML = theme.svg;
+
+      const cardsCont = document.getElementById("preview-cards-container");
+      cardsCont.className = "poster-cards-container";
+      if (posterLayout === "grid") cardsCont.classList.add("layout-grid");
+      if (posterLayout === "timeline") cardsCont.classList.add("layout-timeline");
+
+      const items = [
+        { card: "preview-card-1", badge: "preview-badge-1", text: "preview-stmt-1", val: s1, fallback: "Deine erste Kernaussage mit einer Zahl aus dem Text ..." },
+        { card: "preview-card-2", badge: "preview-badge-2", text: "preview-stmt-2", val: s2, fallback: "Deine zweite Kernaussage ..." },
+        { card: "preview-card-3", badge: "preview-badge-3", text: "preview-stmt-3", val: s3, fallback: "Deine dritte Kernaussage ..." }
+      ];
+      items.forEach((it) => {
+        const cEl = document.getElementById(it.card);
+        const bEl = document.getElementById(it.badge);
+        const tEl = document.getElementById(it.text);
+        cEl.style.backgroundColor = theme.soft;
+        cEl.style.borderColor = theme.cardBorder;
+        cEl.style.borderLeftColor = theme.primary;
+        bEl.style.backgroundColor = theme.primary;
+        tEl.textContent = it.val.trim() || it.fallback;
+      });
+
+      document.getElementById("preview-question").textContent =
+        "Frage an dich: " + (q.trim() || "Deine Frage an die Lesenden ...");
+      document.getElementById("preview-source").textContent = "Quelle: " + src;
+    }
+
+    function printPosterA4() {
+      document.body.setAttribute("data-print-mode", "poster");
+      window.print();
+    }
+
+    function renderPosterToDataURL() {
+      // Hochauflösendes DIN-A4-Canvas (1240 x 1754 px bei 150 DPI)
+      const canvas = document.createElement("canvas");
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const ctx = canvas.getContext("2d");
+
+      const theme = motifThemes[posterMotif];
+      const title = document.getElementById("poster-title-input").value.trim() || "Dein Plakat-Titel";
+      const subtitle = document.getElementById("poster-subtitle-input").value.trim() || "Wusstest du schon? Spannende Fakten aus den Alpen";
+      const s1 = document.getElementById("poster-stmt-1").value.trim() || "Kernaussage 1";
+      const s2 = document.getElementById("poster-stmt-2").value.trim() || "Kernaussage 2";
+      const s3 = document.getElementById("poster-stmt-3").value.trim() || "Kernaussage 3";
+      const q = document.getElementById("poster-question-input").value.trim() || "Frage an die Lesenden";
+      const src = document.getElementById("poster-source-select").value;
+
+      // Weißer Hintergrund & starker Plakatrahmen
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = theme.border;
+      ctx.lineWidth = 16;
+      ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+
+      // Kopfbereich mit Farbverlauf
+      const grad = ctx.createLinearGradient(36, 36, canvas.width - 36, 290);
+      grad.addColorStop(0, theme.dark);
+      grad.addColorStop(1, theme.primary);
+      ctx.fillStyle = grad;
+      ctx.fillRect(36, 36, canvas.width - 72, 265);
+
+      // Gebirgs-Silhouette im Header
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.beginPath();
+      ctx.moveTo(36, 301);
+      ctx.lineTo(220, 215);
+      ctx.lineTo(410, 301);
+      ctx.lineTo(620, 198);
+      ctx.lineTo(840, 301);
+      ctx.lineTo(1040, 220);
+      ctx.lineTo(1204, 301);
+      ctx.closePath();
+      ctx.fill();
+
+      // Kicker-Badge
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.fillRect(420, 62, 400, 40);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 22px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${posterSymbol} GEOGRAPHIE-POSTER · KLASSE 6`, canvas.width / 2, 89);
+
+      // Haupttitel & Unterzeile
+      ctx.font = "900 50px sans-serif";
+      wrapCanvasText(ctx, title, canvas.width / 2, 155, canvas.width - 150, 56);
+      ctx.font = "600 25px sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillText(subtitle, canvas.width / 2, 272);
+
+      // Hero-Infografik-Box
+      ctx.fillStyle = theme.soft;
+      ctx.fillRect(72, 336, canvas.width - 144, 370);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(72, 336, canvas.width - 144, 370);
+
+      if (posterMotif === "gletscher") {
+        // Sonne
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath(); ctx.arc(1070, 415, 34, 0, Math.PI * 2); ctx.fill();
+        // Berge
+        ctx.fillStyle = "#64748b";
+        ctx.beginPath(); ctx.moveTo(110, 706); ctx.lineTo(340, 390); ctx.lineTo(560, 706); ctx.fill();
+        ctx.fillStyle = "#475569";
+        ctx.beginPath(); ctx.moveTo(420, 706); ctx.lineTo(680, 370); ctx.lineTo(940, 706); ctx.fill();
+        ctx.fillStyle = "#64748b";
+        ctx.beginPath(); ctx.moveTo(740, 706); ctx.lineTo(970, 420); ctx.lineTo(1150, 706); ctx.fill();
+        // Schnee
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.moveTo(680, 370); ctx.lineTo(612, 455); ctx.lineTo(656, 445); ctx.lineTo(682, 470); ctx.lineTo(712, 443); ctx.lineTo(746, 456); ctx.closePath(); ctx.fill();
+        // Gletscherzunge
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#005ab5";
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(520, 525); ctx.quadraticCurveTo(680, 495, 835, 530); ctx.lineTo(890, 625); ctx.quadraticCurveTo(680, 645, 470, 625); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Bach
+        ctx.strokeStyle = "#005ab5";
+        ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.moveTo(680, 635); ctx.quadraticCurveTo(662, 670, 686, 706); ctx.stroke();
+        // 1850 Linie
+        ctx.setLineDash([18, 12]);
+        ctx.strokeStyle = "#882255";
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(430, 670); ctx.quadraticCurveTo(680, 692, 930, 670); ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (posterMotif === "schichten") {
+        ctx.fillStyle = "#005ab5";
+        ctx.fillRect(115, 415, 130, 235);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 26px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Nord ➔", 180, 540);
+
+        ctx.fillStyle = "#882255";
+        ctx.fillRect(995, 415, 130, 235);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("⬅ Süd", 1060, 540);
+
+        const cols = ["#fde047", "#7dd3fc", "#d8b4fe"];
+        for (let i = 0; i < 3; i++) {
+          ctx.fillStyle = cols[i];
+          ctx.beginPath();
+          const y0 = 435 + i * 68;
+          ctx.moveTo(250, y0);
+          ctx.bezierCurveTo(440, y0 - 65, 620, y0 + 65, 990, y0);
+          ctx.lineTo(990, y0 + 64);
+          ctx.bezierCurveTo(620, y0 + 129, 440, y0 - 1, 250, y0 + 64);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else {
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(160, 380); ctx.lineTo(160, 645); ctx.lineTo(1100, 645); ctx.stroke();
+        ctx.setLineDash([16, 10]);
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(160, 515); ctx.lineTo(1100, 515); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "#007a78";
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(200, 515);
+        ctx.quadraticCurveTo(360, 390, 480, 398);
+        ctx.quadraticCurveTo(650, 412, 790, 540);
+        ctx.quadraticCurveTo(930, 610, 1050, 612);
+        ctx.stroke();
+      }
+
+      // Sticker-Badge oben rechts auf der Grafik
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(1145, 345, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.font = "36px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(posterSymbol, 1145, 358);
+
+      // Drei Infokarten
+      const stmts = [s1, s2, s3];
+      stmts.forEach((txt, idx) => {
+        const y = 742 + idx * 208;
+        ctx.fillStyle = theme.soft;
+        ctx.fillRect(72, y, canvas.width - 144, 182);
+        ctx.strokeStyle = theme.cardBorder;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(72, y, canvas.width - 144, 182);
+
+        // Linker Farbbalken
+        ctx.fillStyle = theme.primary;
+        ctx.fillRect(72, y, 18, 182);
+
+        // Nummernkreis
+        ctx.fillStyle = theme.primary;
+        ctx.beginPath(); ctx.arc(138, y + 60, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(String(idx + 1), 138, y + 71);
+
+        // Text
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 32px sans-serif";
+        ctx.textAlign = "left";
+        wrapCanvasText(ctx, txt, 190, y + 65, canvas.width - 295, 42);
+      });
+
+      // Frage an die Lesenden (Callout-Box)
+      ctx.fillStyle = "#fef3c7";
+      ctx.fillRect(72, 1388, canvas.width - 144, 195);
+      ctx.setLineDash([14, 10]);
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(72, 1388, canvas.width - 144, 195);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#b45309";
+      ctx.beginPath(); ctx.arc(138, 1485, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 36px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("?", 138, 1498);
+
+      ctx.fillStyle = "#78350f";
+      ctx.font = "800 33px sans-serif";
+      ctx.textAlign = "left";
+      wrapCanvasText(ctx, "Frage an dich: " + q, 192, 1465, canvas.width - 295, 42);
+
+      // Fußzeile
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(36, 1630, canvas.width - 72, 88);
+      ctx.fillStyle = "#334155";
+      ctx.font = "600 22px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Quelle: " + src, 68, 1682);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let currY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[n] + " ";
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+    }
+
+    function downloadPosterPNG() {
+      const dataUrl = renderPosterToDataURL();
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "Erklaerplakat_Die_Alpen_im_Wandel_A4.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    /* ==================== SEITE 6: ERGEBNISBLATT ==================== */
+    function renderAbflussSvgToDataURL() {
+      const svgEl = document.getElementById("svg-m2");
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svgEl);
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+    }
+
+    function getSelectedRadioVal(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : "(keine Auswahl)";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function generateResultsSheet() {
+      const name = document.getElementById("header-name").value.trim() || "(nicht angegeben)";
+      const klasse = document.getElementById("header-klasse").value.trim() || "(nicht angegeben)";
+
+      const b1Nord = document.getElementById("b1-nord").value || "(keine Auswahl)";
+      const b1Sud = document.getElementById("b1-sud").value || "(keine Auswahl)";
+      const b2OrderText = b2CurrentOrder.map((s, i) => `${i + 1}. ${s.text}`).join(" | ");
+      const b3Text = document.getElementById("b3-text").value.trim() || "(keine Eingabe)";
+      const b4Type = getSelectedRadioVal("b4-type");
+
+      const m1Obs = document.getElementById("m1-observation").value.trim() || "(keine Eingabe)";
+      const m2Desc = document.getElementById("m2-description").value.trim() || "(keine Eingabe)";
+      const m2ImgUrl = renderAbflussSvgToDataURL();
+      const m2ValsStr = `a = ${m2Values.a}, b = ${m2Values.b}, c = ${m2Values.c}, d = ${m2Values.d}, e = ${m2Values.e} (Ausgangsniveau = 100)`;
+
+      const a1Val = getSelectedRadioVal("a1-rate");
+      const a2A = document.getElementById("a2-phase-a").value || "(keine Auswahl)";
+      const a2B = document.getElementById("a2-phase-b").value || "(keine Auswahl)";
+      const a2C = document.getElementById("a2-phase-c").value || "(keine Auswahl)";
+      const a2D = document.getElementById("a2-phase-d").value || "(keine Auswahl)";
+      const a2E = document.getElementById("a2-phase-e").value || "(keine Auswahl)";
+      const a2Peak = getSelectedRadioVal("a2-peak");
+
+      const a3_1 = document.getElementById("a3-item-1").value || "(keine Auswahl)";
+      const a3_2 = document.getElementById("a3-item-2").value || "(keine Auswahl)";
+      const a3_3 = document.getElementById("a3-item-3").value || "(keine Auswahl)";
+
+      const a4Val = document.getElementById("a4-text").value.trim() || "(keine Eingabe)";
+      const a5Val = document.getElementById("a5-text").value.trim() || "(keine Eingabe)";
+      const a6Val = document.getElementById("a6-text").value.trim() || "(keine Eingabe)";
+
+      const posterImgUrl = renderPosterToDataURL();
+      const pTitle = document.getElementById("poster-title-input").value.trim() || "(leer)";
+      const pSub = document.getElementById("poster-subtitle-input").value.trim() || "(Standard-Unterzeile)";
+      const pS1 = document.getElementById("poster-stmt-1").value.trim() || "(leer)";
+      const pS2 = document.getElementById("poster-stmt-2").value.trim() || "(leer)";
+      const pS3 = document.getElementById("poster-stmt-3").value.trim() || "(leer)";
+      const pQ = document.getElementById("poster-question-input").value.trim() || "(leer)";
+      const pSrc = document.getElementById("poster-source-select").value;
+
+      const goalItems = Array.from(document.querySelectorAll(".refl-goal-chk")).map(
+        (c) => `${c.checked ? "[x]" : "[ ]"} ${c.value}`
+      );
+      const checkItems = Array.from(document.querySelectorAll(".refl-check-chk")).map(
+        (c) => `${c.checked ? "[x]" : "[ ]"} ${c.value}`
+      );
+      const reflOpen1 = document.getElementById("refl-open-1").value.trim() || "(keine Eingabe)";
+      const reflOpen2 = document.getElementById("refl-open-2").value.trim() || "(keine Eingabe)";
+
+      const out = document.getElementById("results-sheet-output");
+      out.innerHTML = `
+        <div class="card-box">
+          <h3>Ergebnisblatt · Probeklausur: Die Alpen im Wandel</h3>
+          <p><strong>Name:</strong> ${escapeHtml(name)} &nbsp;|&nbsp; <strong>Klasse:</strong> ${escapeHtml(klasse)}</p>
+          <table class="results-table">
+            <tbody>
+              <tr>
+                <th>Baukasten B1 (Platten)</th>
+                <td>Nordseite: ${escapeHtml(b1Nord)}<br />Südseite: ${escapeHtml(b1Sud)}</td>
+              </tr>
+              <tr>
+                <th>Baukasten B2 (Reihenfolge 1–5)</th>
+                <td>${b2CurrentOrder.map((s, i) => `${i + 1}. ${escapeHtml(s.text)}`).join("<br />")}</td>
+              </tr>
+              <tr>
+                <th>Baukasten B3 (Querschnitt &amp; Regler)</th>
+                <td>Reglerwert Einengung: <strong>${b3Compression} %</strong><br />Beschreibung: ${escapeHtml(b3Text)}</td>
+              </tr>
+              <tr>
+                <th>Baukasten B4 (Gebirgstyp)</th>
+                <td>${escapeHtml(b4Type)}</td>
+              </tr>
+              <tr>
+                <th>Modell 1: Wie viel Eis bleibt?</th>
+                <td>Reglerwert Erwärmung (2100): <strong>+${m1Temp.toFixed(1).replace(".", ",")} °C</strong><br />Beobachtung: ${escapeHtml(m1Obs)}</td>
+              </tr>
+              <tr>
+                <th>Modell 2: Abflusskurve</th>
+                <td>
+                  <img src="${m2ImgUrl}" alt="Gezeichnete Abflusskurve" class="result-img-preview" />
+                  <strong>Werte (Ausgangsniveau = 100):</strong> ${escapeHtml(m2ValsStr)}<br />
+                  <strong>Beschreibung &amp; Begründung:</strong> ${escapeHtml(m2Desc)}
+                </td>
+              </tr>
+              <tr>
+                <th>Aufgabe A1</th>
+                <td>${escapeHtml(a1Val)}</td>
+              </tr>
+              <tr>
+                <th>Aufgabe A2</th>
+                <td>
+                  Phase a: ${escapeHtml(a2A)}<br />
+                  Phase b: ${escapeHtml(a2B)}<br />
+                  Phase c: ${escapeHtml(a2C)}<br />
+                  Phase d: ${escapeHtml(a2D)}<br />
+                  Phase e: ${escapeHtml(a2E)}<br />
+                  Höchstwert in den Alpen: ${escapeHtml(a2Peak)}
+                </td>
+              </tr>
+              <tr>
+                <th>Aufgabe A3</th>
+                <td>
+                  Jahresabfluss Mai/Juni steigt: ${escapeHtml(a3_1)}<br />
+                  sommerliche Niedrigwasser häufen sich: ${escapeHtml(a3_2)}<br />
+                  nur noch Niederschläge bestimmen die Wassermenge: ${escapeHtml(a3_3)}
+                </td>
+              </tr>
+              <tr>
+                <th>Aufgabe A4</th>
+                <td>${escapeHtml(a4Val)}</td>
+              </tr>
+              <tr>
+                <th>Zusatz A5</th>
+                <td>${escapeHtml(a5Val)}</td>
+              </tr>
+              <tr>
+                <th>Zusatz A6</th>
+                <td>${escapeHtml(a6Val)}</td>
+              </tr>
+              <tr>
+                <th>Plakat (Bild &amp; Text)</th>
+                <td>
+                  <img src="${posterImgUrl}" alt="Gestaltetes Lernplakat" class="result-img-preview" />
+                  <strong>Titel:</strong> ${escapeHtml(pTitle)}<br />
+                  <strong>Unterzeile:</strong> ${escapeHtml(pSub)}<br />
+                  <strong>Kernaussage 1:</strong> ${escapeHtml(pS1)}<br />
+                  <strong>Kernaussage 2:</strong> ${escapeHtml(pS2)}<br />
+                  <strong>Kernaussage 3:</strong> ${escapeHtml(pS3)}<br />
+                  <strong>Frage an die Lesenden:</strong> ${escapeHtml(pQ)}<br />
+                  <strong>Motiv, Layout &amp; Symbol:</strong> ${escapeHtml(posterMotif)} / ${escapeHtml(posterLayout)} (${posterSymbol})<br />
+                  <strong>Quelle:</strong> ${escapeHtml(pSrc)}
+                </td>
+              </tr>
+              <tr>
+                <th>Reflexion – Checkliste 1: Was kann ich? (Lernziele)</th>
+                <td>${goalItems.map(escapeHtml).join("<br />")}</td>
+              </tr>
+              <tr>
+                <th>Reflexion – Checkliste 2: Lernkontrolle zur Klausur</th>
+                <td>${checkItems.map(escapeHtml).join("<br />")}</td>
+              </tr>
+              <tr>
+                <th>Reflexion – Was habe ich noch nicht verstanden?</th>
+                <td>${escapeHtml(reflOpen1)}</td>
+              </tr>
+              <tr>
+                <th>Reflexion – Digital vs. Papier</th>
+                <td>${escapeHtml(reflOpen2)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const plainText = [
+        "=== ERGEBNISBLATT: PROBEKLAUSUR DIE ALPEN IM WANDEL ===",
+        `Name: ${name} | Klasse: ${klasse}`,
+        "",
+        "--- BAUKASTEN ZU TEXT 1 ---",
+        `B1 Platten: Nordseite = ${b1Nord}; Südseite = ${b1Sud}`,
+        `B2 Reihenfolge: ${b2OrderText}`,
+        `B3 Einengung Regler: ${b3Compression} % | Beschreibung: ${b3Text}`,
+        `B4 Gebirgstyp: ${b4Type}`,
+        "",
+        "--- MODELL 1 & MODELL 2 ---",
+        `Modell 1 Regler (2100): +${m1Temp.toFixed(1).replace(".", ",")} °C | Beobachtung: ${m1Obs}`,
+        `Modell 2 Abflusskurve Werte: ${m2ValsStr}`,
+        `Modell 2 Beschreibung: ${m2Desc}`,
+        "",
+        "--- AUFGABEN A1–A6 ---",
+        `A1 Schwundrate: ${a1Val}`,
+        `A2 Phasen: a=${a2A} | b=${a2B} | c=${a2C} | d=${a2D} | e=${a2E} | Höchstwert Alpen: ${a2Peak}`,
+        `A3 Einordnung: Mai/Juni steigt=${a3_1}; Niedrigwasser=${a3_2}; nur Niederschläge=${a3_3}`,
+        `A4 Mindestwassermenge & Niedrigwasser: ${a4Val}`,
+        `Zusatz A5 Unsichere Prognosen & Spanne: ${a5Val}`,
+        `Zusatz A6 Stellungnahme 1970er: ${a6Val}`,
+        "",
+        "--- PLAKAT (6. KLASSE) ---",
+        `Titel: ${pTitle}`,
+        `Unterzeile: ${pSub}`,
+        `Kernaussage 1: ${pS1}`,
+        `Kernaussage 2: ${pS2}`,
+        `Kernaussage 3: ${pS3}`,
+        `Frage an die Lesenden: ${pQ}`,
+        `Motiv: ${posterMotif} | Layout: ${posterLayout} (${posterSymbol}) | Quelle: ${pSrc}`,
+        "",
+        "--- REFLEXION ---",
+        "Checkliste 1: Was kann ich? (Lernziele):",
+        ...goalItems,
+        "",
+        "Checkliste 2: Lernkontrolle zur Klausur:",
+        ...checkItems,
+        "",
+        `Was habe ich noch nicht verstanden?: ${reflOpen1}`,
+        `Digital vs. Papier: ${reflOpen2}`
+      ].join("\n");
+
+      const fallbackBox = document.getElementById("results-text-fallback");
+      fallbackBox.value = plainText;
+    }
+
+    function copyResultsText() {
+      generateResultsSheet();
+      const fallbackBox = document.getElementById("results-text-fallback");
+      fallbackBox.focus();
+      fallbackBox.select();
+      fallbackBox.setSelectionRange(0, fallbackBox.value.length);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fallbackBox.value).catch(() => {});
+      } else {
+        try { document.execCommand("copy"); } catch (e) {}
+      }
+      const fb = document.getElementById("copy-feedback");
+      fb.style.display = "block";
+      setTimeout(() => { fb.style.display = "none"; }, 4000);
+    }
+
+    function printResultsSheet() {
+      generateResultsSheet();
+      document.body.setAttribute("data-print-mode", "results");
+      window.print();
+    }
+
+    /* ==================== SEITE 8: LÖSUNGEN & PHASENDIAGRAMM ==================== */
+    function unlockSolutions() {
+      const pw = document.getElementById("solutions-pw-input").value.trim();
+      if (pw === "1234") {
+        document.getElementById("solutions-gate").style.display = "none";
+        document.getElementById("solutions-content").style.display = "flex";
+        document.getElementById("btn-lock-solutions").style.display = "inline-flex";
+        document.getElementById("solutions-pw-error").style.display = "none";
+      } else {
+        document.getElementById("solutions-pw-error").style.display = "block";
+      }
+    }
+
+    function lockSolutions() {
+      document.getElementById("solutions-pw-input").value = "";
+      document.getElementById("solutions-gate").style.display = "block";
+      document.getElementById("solutions-content").style.display = "none";
+      document.getElementById("btn-lock-solutions").style.display = "none";
+    }
+
+    const solPhaseTexts = {
+      a: "Phase a (Gleichgewichtszustand): Das Klima ist stabil; Schneezuwachs und Eisschmelze halten sich die Waage (Ausgangsniveau = 100).",
+      b: "Phase b (Erhöhter Abfluss): Durch Erwärmung steigt die Gleichgewichtslinie und Eisreserven schmelzen ab – der Abfluss steigt stark bis zu einem Höchstwert an.",
+      c: "Phase c (Sinkende, aber noch erhöhte Abflüsse): Die Gletscherfläche schrumpft spürbar. Der Abfluss geht vom Höchstwert zurück, liegt aber noch über dem Ausgangsniveau.",
+      d: "Phase d (Sinkende Abflüsse unter Ausgangsniveau): Die verkleinerte Gletscherfläche liefert nun weniger Schmelzwasser als ursprünglich im stabilen Klima.",
+      e: "Phase e (Neues Gleichgewicht): Hat sich die Gletscherfläche an das neue Klima angepasst, stabilisiert sich der Abfluss auf einem niedrigeren Niveau (bei völligem Abschmelzen geht die Eisschmelze gegen null)."
+    };
+
+    function showSolPhaseInfo(phase) {
+      document.getElementById("sol-phase-detail").textContent = solPhaseTexts[phase] || "";
+    }
+  </script>
+</body>
+</html>
